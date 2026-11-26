@@ -18,7 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GraKlikanie")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+116a7e79d14e172e9a843f998169dbe02215b8e8")]
 [assembly: System.Reflection.AssemblyProductAttribute("GraKlikanie")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GraKlikanie")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
