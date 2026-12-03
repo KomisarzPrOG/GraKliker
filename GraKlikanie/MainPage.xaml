@@ -3,8 +3,118 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GraKlikanie.MainPage" Shell.NavBarIsVisible="False">
 
-    <ScrollView>
-        
-    </ScrollView>
+    <Grid BackgroundColor="AliceBlue" Padding="5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <FlexLayout x:Name="fxLt_topRow" Grid.Row="0" Grid.Column="0" 
+                    BackgroundColor="Bisque" Padding="10" WidthRequest="380" 
+                    Direction="Row" JustifyContent="SpaceBetween">
+            <Label x:Name="lbl_goldCount" Text="200 G" FontSize="30" WidthRequest="150"
+                   TextColor="Gold" BackgroundColor="Azure" VerticalTextAlignment="Center"/>
+
+            <FlexLayout x:Name="fxLt_enemyQue" Direction="Column" BackgroundColor="IndianRed" WidthRequest="100">
+                <Label Text="test"/>
+            </FlexLayout>
+
+            <Label x:Name="lbl_waveCount" Text="Wave Y"  VerticalTextAlignment="Center"/>
+        </FlexLayout>
+
+        <VerticalStackLayout x:Name="fxLt_playArea" Grid.Row="1" Grid.Column="0" 
+            BackgroundColor="DimGray" WidthRequest="380">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                
+                <FlexLayout x:Name="fxLt_playerBox" Direction="Column" HeightRequest="300" Grid.Row="0" Grid.Column="0"
+                            JustifyContent="Center" AlignContent="Center">
+                    <ProgressBar WidthRequest="120" Progress=".5" ProgressColor="LimeGreen" Margin="20,0,0,0"/>
+                    <Image Source="playersprite.png" HeightRequest="180"/>
+                </FlexLayout>
+
+                <FlexLayout x:Name="fxLt_enemyBox" Direction="Column" HeightRequest="300" Grid.Row="0" Grid.Column="1"
+                            JustifyContent="Center" AlignContent="Center">
+                    <ProgressBar WidthRequest="120" Progress="1"  ProgressColor="Red" Margin="20,0,0,0"/>
+                    <Image Source="goblinsprite.png" HeightRequest="180"/>
+                </FlexLayout>
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <FlexLayout x:Name="fxLt_menu" Grid.Row="2" Grid.Column="0" 
+            BackgroundColor="OrangeRed" Padding="0" WidthRequest="380" 
+            Direction="Row">
+            <!--Inventory menu-->
+            <ScrollView x:Name="scrlVw_inventory" BackgroundColor="ForestGreen"
+                        IsVisible="Collapse" Margin="5" Padding="5">
+                <VerticalStackLayout>
+                    <FlexLayout Direction="Row">
+                        <Image Source="swordiconsprite.png" WidthRequest="100"/>
+
+                        <FlexLayout Direction="Column">
+                            <Label Text="DMG: 10"/>
+                            <Label Text="ATS: 10"/>
+                            <Button Text="Upgrade XYZ G"/>
+                        </FlexLayout>
+                    </FlexLayout>
+
+                    <FlexLayout Direction="Row">
+                        <Image Source="bowiconsprite.png" WidthRequest="100"/>
+
+                        <FlexLayout Direction="Column">
+                            <Label Text="DMG: 10"/>
+                            <Label Text="PIR: 10"/>
+                            <Button Text="Upgrade XYZ G"/>
+                        </FlexLayout>
+                    </FlexLayout>
+
+                    <FlexLayout Direction="Row">
+                        <Image Source="stafficonsprite.png" WidthRequest="100"/>
+
+                        <FlexLayout Direction="Column">
+                            <Label Text="DMG: 10"/>
+                            <Label Text="MAG: 10"/>
+                            <Button Text="Upgrade XYZ G"/>
+                        </FlexLayout>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!--Log menu-->
+            <ScrollView x:Name="scrlVw_logs" BackgroundColor="MediumVioletRed"
+                        IsVisible="Visible" Margin="5" Padding="5">
+                <CollectionView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Image Source="goldiconsprite.png"/>
+                            </ViewCell>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+        </FlexLayout>
+
+        <FlexLayout x:Name="fxLt_uiButtons" Grid.Row="3" Grid.Column="0" 
+            BackgroundColor="PaleGreen" Padding="0" WidthRequest="380" 
+            Direction="Row" JustifyContent="SpaceEvenly">
+            <Button Text="Inventory" WidthRequest="150" Clicked="OpenInventory"/>
+            <Button Text="Logs" WidthRequest="150" Clicked="OpenLogs"/>
+        </FlexLayout>
+    </Grid>
 
 </ContentPage>

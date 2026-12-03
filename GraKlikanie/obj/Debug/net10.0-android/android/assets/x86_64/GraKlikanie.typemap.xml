@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="GraKlikanie" mvid="7aacf8026ccc4f42912f1a3f26e2a7c2">
+<api type="debug" assembly-name="GraKlikanie" mvid="478308a401fd4c45afb58bc09a47c436">
   <java-to-managed>
     <entry java-name="crc64f3c5dfbea1ba918d/MainActivity" managed-name="GraKlikanie.MainActivity, GraKlikanie" managed-type-token-id="33554442" />
     <entry java-name="crc64f3c5dfbea1ba918d/MainApplication" managed-name="GraKlikanie.MainApplication, GraKlikanie" managed-type-token-id="33554443" />
