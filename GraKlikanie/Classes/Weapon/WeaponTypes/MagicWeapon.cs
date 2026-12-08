@@ -1,10 +1,12 @@
 ﻿namespace GraKlikanie
 {
-    public partial class MainPage
+    public class MagicWeapon : Weapon
     {
-        public class MagicWeapon : Weapon
+        public float MultiplierAgainstArcane { get; set; }
+
+        public MagicWeapon(string name, int attack, float multiplierAgainstArcane) : base(name, attack)
         {
-            public int MultiplierAgainstArcane { get; set; }
+            MultiplierAgainstArcane = multiplierAgainstArcane;
         }
     }
 }

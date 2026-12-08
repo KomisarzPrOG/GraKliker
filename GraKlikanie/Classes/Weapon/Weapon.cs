@@ -1,17 +1,20 @@
 ﻿namespace GraKlikanie
 {
-    public partial class MainPage
+    public abstract class Weapon
     {
-        public abstract class Weapon
-        {
-            public string Name { get; private set; }
-            public int Attack { get; private set; }
+        public string Name { get; private set; }
+        public int Attack { get; private set; }
 
-            public virtual void ShowData()
-            {
-                Console.WriteLine("====================================");
-                Console.WriteLine($"{Name} ma {Attack} ATK");
-            }
+        public Weapon(string name, int attack)
+        {
+            Name = name;
+            Attack = attack;
+        }
+
+        public virtual void ShowData()
+        {
+            Console.WriteLine("====================================");
+            Console.WriteLine($"{Name} ma {Attack} ATK");
         }
     }
 }

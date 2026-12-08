@@ -1,10 +1,12 @@
 ﻿namespace GraKlikanie
 {
-    public partial class MainPage
+    public class RangedWeapon : Weapon
     {
-        public class RangedWeapon : Weapon
+        public float MultiplierAgainstFlying { get; set; }
+
+        public RangedWeapon(string name, int attack, float multiplierAgainstFlying) : base(name, attack)
         {
-            public int MultiplierAgainstFlying { get; set; }
+            MultiplierAgainstFlying = multiplierAgainstFlying;
         }
     }
 }
