@@ -14,18 +14,20 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <FlexLayout x:Name="fxLt_topRow" Grid.Row="0" Grid.Column="0" 
-                    BackgroundColor="Bisque" Padding="10" WidthRequest="380" 
-                    Direction="Row" JustifyContent="SpaceBetween">
-            <Label x:Name="lbl_goldCount" Text="200 G" FontSize="30" WidthRequest="150"
-                   TextColor="Gold" BackgroundColor="Azure" VerticalTextAlignment="Center"/>
+        <Grid x:Name="grd_topRow" Grid.Row="0" Grid.Column="0"
+              BackgroundColor="Bisque" Padding="10"
+              ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
 
-            <FlexLayout x:Name="fxLt_enemyQue" Direction="Row"
-            JustifyContent="Center" AlignItems="Center"
-            BackgroundColor="IndianRed" FlexLayout.Grow="1"/>
+            <Label x:Name="lbl_goldCount" Grid.Column="0" Text="0 G" FontSize="24"
+                    TextColor="Gold" BackgroundColor="Azure" VerticalTextAlignment="Center"/>
 
-            <Label x:Name="lbl_waveCount" Text="Wave Y"  VerticalTextAlignment="Center"/>
-        </FlexLayout>
+            <HorizontalStackLayout x:Name="fxLt_enemyQue" Grid.Column="1"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           Spacing="2" BackgroundColor="IndianRed"/>
+
+            <Label x:Name="lbl_waveCount" Grid.Column="2" Text="Wave 1"
+                        VerticalTextAlignment="Center"/>
+        </Grid>
 
         <VerticalStackLayout x:Name="fxLt_playArea" Grid.Row="1" Grid.Column="0" 
             BackgroundColor="DimGray" WidthRequest="380">
