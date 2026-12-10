@@ -35,8 +35,7 @@
         public virtual int Attack(Entity target)
         {
             int damage = Strength;
-            target.ReciveDamage(damage);
-            return damage;
+            return target.ReceiveDamage(damage);
         }
 
         /// <summary>
@@ -45,21 +44,18 @@
         /// Od wartości obrażeń odejmuje defensywe isoty, a następnie odejmuje pozostałe obrażenia od punktów życia. Jeżeli HealthPoints zejdzie do zera, wywołuje metode Die.
         /// Przyjmuje wartość armorIgnore (domyślnie 0, wartość od 0 do 1) wskazującą ile procent defensywy jest ignorowane.
         /// </summary>
-        /// <param name="damage">Dodatnia wartość całkowita</param>
-        /// <param name="armorIgnore">Dodatnia wartość zmiennoprzecinkowa 0-1, domyślnie 0</param>
-        /// <exception cref="Exception"></exception>
-        public virtual void ReciveDamage(int damage, float armorIgnore = 0)
+        /// <param name="damage"></param>
+        /// <param name="armorIgnore"></param>
+        /// <returns></returns>
+        public virtual int ReceiveDamage(int damage, float armorIgnore = 0)
         {
             damage -= (int)(Defence * (1.0 - armorIgnore));
-            if (damage < 0)
-            {
-                Console.WriteLine("Zadano ujemne obrażenia!");
-                return;
-            }
+            damage = Math.Max(0, damage);
 
             CurrentHealthPoints -= damage;
 
             if (CurrentHealthPoints <= 0) Die();
+            return damage;
         }
 
         /// <summary>

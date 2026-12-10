@@ -20,9 +20,9 @@
             <Label x:Name="lbl_goldCount" Text="200 G" FontSize="30" WidthRequest="150"
                    TextColor="Gold" BackgroundColor="Azure" VerticalTextAlignment="Center"/>
 
-            <FlexLayout x:Name="fxLt_enemyQue" Direction="Column" BackgroundColor="IndianRed" WidthRequest="100">
-                <Label Text="test"/>
-            </FlexLayout>
+            <FlexLayout x:Name="fxLt_enemyQue" Direction="Row"
+            JustifyContent="Center" AlignItems="Center"
+            BackgroundColor="IndianRed" FlexLayout.Grow="1"/>
 
             <Label x:Name="lbl_waveCount" Text="Wave Y"  VerticalTextAlignment="Center"/>
         </FlexLayout>
@@ -105,10 +105,10 @@
                 <CollectionView ItemsSource="{Binding Logs}">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <StackLayout Padding="10" Orientation="Horizontal">
-                                <Label Text="{Binding Type}"/>
-                                <Label Text="{Binding Message}"/>
-                            </StackLayout>
+                            <HorizontalStackLayout Padding="10" Spacing="8">
+                                <Image Source="{Binding Icon}" WidthRequest="28" HeightRequest="28"/>
+                                <Label Text="{Binding Message}" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>

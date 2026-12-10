@@ -18,8 +18,7 @@
         {
             int damage = Strength;
             float armorIgnore = _pierce;
-            target.ReciveDamage(damage, armorIgnore);
-            return damage;
+            return target.ReceiveDamage(damage, armorIgnore);
         }
     }
 }

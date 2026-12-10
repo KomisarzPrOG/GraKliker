@@ -3,8 +3,8 @@
     public class Player : Entity
     {
         public int Gold { get; set; }
-        Weapon EquipedWeapon { get; set; }
-        List<Weapon> Weapons { get; set; }
+        public Weapon EquipedWeapon { get; set; }
+        public List<Weapon> Weapons { get; set; }
         public string CurrentSprite { get; set; }
 
         /// <summary>
@@ -29,11 +29,12 @@
 
         public override int Attack(Entity target)
         {
+            if(target is not Enemy)
+                return base.Attack(target);
+
             int damage = Strength + EquipedWeapon.GetDamageAgainstEnemy((Enemy)target);
 
-            target.ReciveDamage(damage);
-
-            return damage;
+            return target.ReceiveDamage(damage);
         }
 
         /// <summary>
@@ -41,9 +42,9 @@
         /// </summary>
         /// <param name="damage"></param>
         /// <param name="armorIgnore"></param>
-        public override void ReciveDamage(int damage, float armorIgnore = 0)
+        public override int ReceiveDamage(int damage, float armorIgnore = 0)
         {
-            base.ReciveDamage(damage, armorIgnore);
+            return base.ReceiveDamage(damage, armorIgnore);
         }
 
         /// <summary>

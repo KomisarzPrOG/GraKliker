@@ -19,8 +19,7 @@
         {
             int damage = _magic;
             float armorIgnore = 1.0f;
-            target.ReciveDamage(damage, armorIgnore);
-            return damage;
+            return target.ReceiveDamage(damage, armorIgnore);
         }
     }
 }

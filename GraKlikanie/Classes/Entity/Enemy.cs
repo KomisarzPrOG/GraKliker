@@ -17,22 +17,14 @@
             EnemyIcon = enemyIcon;
         }
 
-        public override void ReciveDamage(int damage, float armorIgnore = 0)
+        public override int ReceiveDamage(int damage, float armorIgnore = 0)
         {
             if(Random.Shared.NextSingle() < _dodgeChance)
             {
-                return;
+                return -1;
             }
 
-            damage -= (int)(Defence * (1.0 - armorIgnore));
-            if (damage < 0)
-            {
-                return;
-            }
-
-            CurrentHealthPoints -= damage;
-
-            if (CurrentHealthPoints <= 0) Die();
+            return base.ReceiveDamage(damage, armorIgnore);
         }
 
         /// <summary>

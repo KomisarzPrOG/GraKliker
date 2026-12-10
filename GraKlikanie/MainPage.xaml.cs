@@ -5,8 +5,8 @@ namespace GraKlikanie
     public partial class MainPage : ContentPage
     {
         Player player = new Player();
-        GameManager gameManager = null;
-        Enemy currentEnemy = null;
+        GameManager gameManager;
+        Enemy currentEnemy;
 
         public ObservableCollection<Log> Logs { get; set; } = new ObservableCollection<Log>();
 
@@ -15,27 +15,15 @@ namespace GraKlikanie
             InitializeComponent();
             BindingContext = this;
             StartGame();
+            UpdateQueueIcons();
         }
 
         public void StartGame()
         {
             gameManager = new GameManager(player);
-
-            lbl_statsHP.Text = $"{player.CurrentHealthPoints} / {player.HealthPoints.ToString()} HP";
-            lbl_statsAT.Text = "ATK: " + player.Strength.ToString();
-            lbl_statsDF.Text = "DEF: " + player.Defence.ToString();
-
-            lbl_waveCount.Text = gameManager.Wave.ToString();
-
-            lbl_goldCount.Text = player.Gold.ToString();
-
-            prgBr_playerHP.Progress = player.CurrentHealthPoints / player.HealthPoints;
-
-            currentEnemy = gameManager.EnemyQueue[0];
-            prgBr_enemyHP.Progress = currentEnemy.CurrentHealthPoints / currentEnemy.HealthPoints;
-
             img_playerSprite.Source = player.CurrentSprite;
-            img_enemySprite.Source = currentEnemy.EnemySprite;
+            currentEnemy = gameManager.EnemyQueue[0];
+            UpdateUI();
         }
 
         private void OpenInventory(object sender, EventArgs e)
@@ -63,11 +51,17 @@ namespace GraKlikanie
         {
             int damage = player.Attack(currentEnemy);
 
-            AddLog(LogType.Attack, $"Gracz zaatakował {currentEnemy.Name} i zadał mu {damage} DMG");
+            switch(damage)
+            {
+                case -1: AddLog(LogType.Dodge, $"{currentEnemy.Name} uniknął ataku"); break;
+                case 0:  AddLog(LogType.Defend, $"{currentEnemy.Name} obronił atak Gracza"); break;
+                default: AddLog(LogType.Attack, $"Gracz zaatakował {currentEnemy.Name} i zadał mu {damage} DMG"); break;
+            }
 
             if (currentEnemy.CurrentHealthPoints <= 0)
             {
                 currentEnemy = gameManager.NextEnemy();
+                UpdateQueueIcons();
             }
 
             UpdateUI();
@@ -75,11 +69,37 @@ namespace GraKlikanie
 
         private void UpdateUI()
         {
-            prgBr_enemyHP.Progress = Math.Round((double)(currentEnemy.CurrentHealthPoints / currentEnemy.HealthPoints), 2);
+            prgBr_enemyHP.Progress = (double)currentEnemy.CurrentHealthPoints / currentEnemy.HealthPoints;
             img_enemySprite.Source = currentEnemy.EnemySprite;
-            prgBr_playerHP.Progress = player.CurrentHealthPoints / player.HealthPoints;
+            prgBr_playerHP.Progress = (double)player.CurrentHealthPoints / player.HealthPoints;
 
             lbl_waveCount.Text = "Wave: " + gameManager.Wave.ToString();
+
+            lbl_statsHP.Text = $"{player.CurrentHealthPoints} / {player.HealthPoints.ToString()} HP";
+            lbl_statsAT.Text = "ATK: " + player.Strength.ToString();
+            lbl_statsDF.Text = "DEF: " + player.Defence.ToString();
+
+            lbl_goldCount.Text = player.Gold.ToString() + " G";
+        }
+
+        private void UpdateQueueIcons()
+        {
+            fxLt_enemyQue.Children.Clear();
+
+            int i = 0;
+            foreach(var enemy in gameManager.EnemyQueue)
+            {
+                fxLt_enemyQue.Children.Add(new Image
+                {
+                    Source = enemy.EnemyIcon,
+                    WidthRequest = 28,
+                    HeightRequest = 28,
+                    Aspect = Aspect.AspectFit,
+                    Margin = new Thickness(1),
+                    Opacity = i == 0 ? 1 : 0.6
+                });
+                i++;
+            }
         }
 
         public void AddLog(LogType type, string message)
@@ -87,6 +107,7 @@ namespace GraKlikanie
             Log newLog = new Log(type, message);
 
             Logs.Insert(0, newLog);
+            if (Logs.Count > 50) Logs.RemoveAt(Logs.Count - 1);
         }
     }
 }
