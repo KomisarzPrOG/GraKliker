@@ -15,7 +15,6 @@ namespace GraKlikanie
             InitializeComponent();
             BindingContext = this;
             StartGame();
-            UpdateQueueIcons();
         }
 
         public void StartGame()
@@ -24,6 +23,7 @@ namespace GraKlikanie
             img_playerSprite.Source = player.CurrentSprite;
             currentEnemy = gameManager.EnemyQueue[0];
             UpdateUI();
+            UpdateQueueIcons();
         }
 
         private void OpenInventory(object sender, EventArgs e)
