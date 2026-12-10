@@ -2,36 +2,48 @@
 {
     public class Player : Entity
     {
-        int _gold { get; set; }
-        Weapon equipedWeapon { get; set; }
-        List<Weapon> weapons { get; set; }
-            
+        public int Gold { get; set; }
+        Weapon EquipedWeapon { get; set; }
+        List<Weapon> Weapons { get; set; }
+        public string CurrentSprite { get; set; }
+
         /// <summary>
         /// Konstruktor
         /// </summary>
         public Player(string name = "Gracz", int healthPoints = 100, int strength = 1, int defence = 1) : base(name, healthPoints, strength, defence)
         {
-            _gold = 0;
-            weapons = new List<Weapon>();
+            Gold = 0;
+            Weapons = new List<Weapon>();
 
-            MeleeWeapon sword = new MeleeWeapon("Miecz", 10, 1.4f);
-            RangedWeapon bow = new RangedWeapon("Łuk", 10, 1.4f);
-            MagicWeapon staff = new MagicWeapon("Kostur", 10, 1.4f);
+            MeleeWeapon sword = new MeleeWeapon("Miecz", 1, 1.4f, "playerspritesword.png");
+            RangedWeapon bow = new RangedWeapon("Łuk", 1, 1.4f, "playerspritebow.png");
+            MagicWeapon staff = new MagicWeapon("Kostur", 1, 1.4f, "playerspritestaff.png");
 
-            weapons.Add(sword);
-            weapons.Add(bow);
-            weapons.Add(staff);
+            Weapons.Add(sword);
+            Weapons.Add(bow);
+            Weapons.Add(staff);
 
-            equipedWeapon = weapons[0]; // sword
+            EquipedWeapon = Weapons[0]; // sword
+            CurrentSprite = Weapons[0].WeaponSprite;
         }
 
-        public override void Attack(Entity target)
+        public override int Attack(Entity target)
         {
-            int damage = Strength + equipedWeapon.Attack;
-
-
+            int damage = Strength + EquipedWeapon.GetDamageAgainstEnemy((Enemy)target);
 
             target.ReciveDamage(damage);
+
+            return damage;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="damage"></param>
+        /// <param name="armorIgnore"></param>
+        public override void ReciveDamage(int damage, float armorIgnore = 0)
+        {
+            base.ReciveDamage(damage, armorIgnore);
         }
 
         /// <summary>
@@ -40,6 +52,12 @@
         protected override void Die()
         {
             base.Die();
+        }
+
+        public void EquipWeapon(Weapon weapon)
+        {
+            EquipedWeapon = weapon;
+            CurrentSprite = weapon.WeaponSprite;
         }
     }
 }

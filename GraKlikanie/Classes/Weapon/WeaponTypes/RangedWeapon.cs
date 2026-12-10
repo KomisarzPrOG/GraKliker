@@ -2,11 +2,12 @@
 {
     public class RangedWeapon : Weapon
     {
-        public float MultiplierAgainstFlying { get; set; }
+        public RangedWeapon(string name, int attack, float multiplier, string sprite) : base(name, attack, multiplier, sprite) { }
 
-        public RangedWeapon(string name, int attack, float multiplierAgainstFlying) : base(name, attack)
+        public override int GetDamageAgainstEnemy(Enemy target)
         {
-            MultiplierAgainstFlying = multiplierAgainstFlying;
+            if (target is RangedEnemy) return (int)(Attack * Multiplier);
+            else return Attack;
         }
     }
 }

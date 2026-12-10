@@ -2,11 +2,12 @@
 {
     public class MagicWeapon : Weapon
     {
-        public float MultiplierAgainstArcane { get; set; }
+        public MagicWeapon(string name, int attack, float multiplier, string sprite) : base(name, attack, multiplier, sprite) { }
 
-        public MagicWeapon(string name, int attack, float multiplierAgainstArcane) : base(name, attack)
+        public override int GetDamageAgainstEnemy(Enemy target)
         {
-            MultiplierAgainstArcane = multiplierAgainstArcane;
+            if (target is ArcaneEnemy) return (int)(Attack * Multiplier);
+            else return Attack;
         }
     }
 }

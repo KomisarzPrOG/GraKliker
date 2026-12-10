@@ -1,11 +1,10 @@
-﻿using System.Diagnostics;
-
-namespace GraKlikanie
+﻿namespace GraKlikanie
 {
     public abstract class Entity
     {
         public string Name { get; protected set; }
         public int HealthPoints { get; protected set; }
+        public int CurrentHealthPoints { get; protected set; }
         public int Strength { get; protected set; }
         public int Defence { get; protected set; }
 
@@ -13,6 +12,7 @@ namespace GraKlikanie
         {
             Name = name;
             HealthPoints = healthPoints;
+            CurrentHealthPoints = healthPoints;
             Strength = strength;
             Defence = defence;
         }
@@ -32,10 +32,11 @@ namespace GraKlikanie
         /// Metoda do zadawania obrażeń innej instacji klasy Entity. Domyślnie zadaje obrażenia równe statystyce siły.
         /// </summary>
         /// <param name="target">Instacja klasy Entity</param>
-        public virtual void Attack(Entity target)
+        public virtual int Attack(Entity target)
         {
             int damage = Strength;
             target.ReciveDamage(damage);
+            return damage;
         }
 
         /// <summary>
@@ -56,9 +57,9 @@ namespace GraKlikanie
                 return;
             }
 
-            HealthPoints -= damage;
+            CurrentHealthPoints -= damage;
 
-            if (HealthPoints <= 0) Die();
+            if (CurrentHealthPoints <= 0) Die();
         }
 
         /// <summary>

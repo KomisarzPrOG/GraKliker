@@ -2,11 +2,12 @@
 {
     public class MeleeWeapon : Weapon
     {
-        public float MultiplierAgainstNormal { get; set; }
+        public MeleeWeapon(string name, int attack, float multiplier, string sprite) : base(name, attack, multiplier, sprite) { }
 
-        public MeleeWeapon(string name, int attack, float multiplierAgainstNormal) : base(name, attack)
+        public override int GetDamageAgainstEnemy(Enemy target)
         {
-            MultiplierAgainstNormal = multiplierAgainstNormal;
+            if (target is MeleeEnemy) return (int)(Attack * Multiplier);
+            else return Attack;
         }
     }
 }

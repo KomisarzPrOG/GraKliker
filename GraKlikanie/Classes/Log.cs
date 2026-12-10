@@ -1,13 +1,16 @@
 ﻿namespace GraKlikanie
 {
-    public partial class MainPage
+    public enum LogType { Attack, Transaction }
+    public class Log
     {
-        public class Log
-        {
-            enum LogType { Attack, Transaction }
 
-            private LogType _type { get; set; }
-            public string Message { get; set; }
+        public LogType Type { get; set; }
+        public string Message { get; set; }
+    
+        public Log(LogType type, string message)
+        {
+            Type = type;
+            Message = message;
         }
     }
 }

@@ -40,16 +40,21 @@
                 </Grid.RowDefinitions>
                 
                 
+                <!--Player Character-->
                 <FlexLayout x:Name="fxLt_playerBox" Direction="Column" HeightRequest="300" Grid.Row="0" Grid.Column="0"
-                            JustifyContent="Center" AlignContent="Center">
-                    <ProgressBar WidthRequest="120" Progress=".5" ProgressColor="LimeGreen" Margin="20,0,0,0"/>
-                    <Image Source="playersprite.png" HeightRequest="180"/>
+                            JustifyContent="Center" AlignContent="Center" BackgroundColor="Transparent">
+                    <ProgressBar x:Name="prgBr_playerHP" WidthRequest="120" Progress="1" ProgressColor="LimeGreen" Margin="20,0,0,0"/>
+                    <Image x:Name="img_playerSprite" Source="playersprite.png" HeightRequest="180"/>
                 </FlexLayout>
 
+                <!--Enemy Character-->
                 <FlexLayout x:Name="fxLt_enemyBox" Direction="Column" HeightRequest="300" Grid.Row="0" Grid.Column="1"
-                            JustifyContent="Center" AlignContent="Center">
-                    <ProgressBar WidthRequest="120" Progress="1"  ProgressColor="Red" Margin="20,0,0,0"/>
-                    <Image Source="goblinsprite.png" HeightRequest="180"/>
+                            JustifyContent="Center" AlignContent="Center" BackgroundColor="Transparent">
+                    <FlexLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnEnemyTapped"/>
+                    </FlexLayout.GestureRecognizers>
+                    <ProgressBar x:Name="prgBr_enemyHP" WidthRequest="120" Progress="1"  ProgressColor="Red" Margin="20,0,0,0"/>
+                    <Image x:Name="img_enemySprite" Source="goblinsprite.png" HeightRequest="180"/>
                 </FlexLayout>
             </Grid>
 
@@ -97,23 +102,35 @@
             <!--Log menu-->
             <ScrollView x:Name="scrlVw_logs" BackgroundColor="MediumVioletRed"
                         IsVisible="Visible" Margin="5" Padding="5">
-                <CollectionView>
+                <CollectionView ItemsSource="{Binding Logs}">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <ViewCell>
-                                <Image Source="goldiconsprite.png"/>
-                            </ViewCell>
+                            <StackLayout Padding="10" Orientation="Horizontal">
+                                <Label Text="{Binding Type}"/>
+                                <Label Text="{Binding Message}"/>
+                            </StackLayout>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
+            </ScrollView>
+
+            <!--Stats menu-->
+            <ScrollView x:Name="scrlVw_stats" BackgroundColor="DarkCyan"
+                        IsVisible="Collapse" Margin="5" Padding="5">
+                <VerticalStackLayout>
+                    <Label x:Name="lbl_statsHP" Text="HP: 10"/>
+                    <Label x:Name="lbl_statsAT" Text="AT: 10"/>
+                    <Label x:Name="lbl_statsDF" Text="DF: 10"/>
+                </VerticalStackLayout>
             </ScrollView>
         </FlexLayout>
 
         <FlexLayout x:Name="fxLt_uiButtons" Grid.Row="3" Grid.Column="0" 
             BackgroundColor="PaleGreen" Padding="0" WidthRequest="380" 
             Direction="Row" JustifyContent="SpaceEvenly">
-            <Button Text="Inventory" WidthRequest="150" Clicked="OpenInventory"/>
-            <Button Text="Logs" WidthRequest="150" Clicked="OpenLogs"/>
+            <Button Text="Inventory" WidthRequest="100" Clicked="OpenInventory"/>
+            <Button Text="Logs" WidthRequest="100" Clicked="OpenLogs"/>
+            <Button Text="Statistics" WidthRequest="100" Clicked="OpenStatistics"/>
         </FlexLayout>
     </Grid>
 
