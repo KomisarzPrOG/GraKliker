@@ -4,7 +4,7 @@
     {
         int _magic { get; set; }
 
-        public ArcaneEnemy(string name, int healthPoints, int strength, int defence, float dodgeChance, int goldPayout, int attackInterval, string enemySprite, string enemyIcon, int magic) : base(name, healthPoints, strength, defence, dodgeChance, goldPayout, attackInterval, enemySprite, enemyIcon)
+        public ArcaneEnemy(string name, int healthPoints, int strength, int defence, float dodgeChance, int goldPayout, float attackInterval, string enemySprite, string enemyIcon, int magic) : base(name, healthPoints, strength, defence, dodgeChance, goldPayout, attackInterval, enemySprite, enemyIcon)
         {
             _magic = magic;
         }

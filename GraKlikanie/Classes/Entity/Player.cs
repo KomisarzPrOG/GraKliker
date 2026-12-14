@@ -10,7 +10,7 @@
         /// <summary>
         /// Konstruktor
         /// </summary>
-        public Player(string name = "Gracz", int healthPoints = 100, int strength = 1, int defence = 1) : base(name, healthPoints, strength, defence)
+        public Player(string name = "Gracz", int healthPoints = 15, int strength = 1, int defence = 1) : base(name, healthPoints, strength, defence)
         {
             Gold = 0;
             Weapons = new List<Weapon>();
@@ -50,9 +50,9 @@
         /// <summary>
         /// Metoda wywoływana przy zejściu życia do 0. Po jej wywołaniu pojawia się ekran końcowy gry.
         /// </summary>
-        protected override void Die()
+        public void GameOver()
         {
-            base.Die();
+            // TODO: add gameover 
         }
 
         public void EquipWeapon(Weapon weapon)
@@ -60,5 +60,15 @@
             EquipedWeapon = weapon;
             CurrentSprite = weapon.WeaponSprite;
         }
+
+        public void RecoverHealth(bool full = false)
+        {
+            if (CurrentHealthPoints >= HealthPoints) return;
+
+            if (full) CurrentHealthPoints = HealthPoints;
+            else CurrentHealthPoints += (int)(HealthPoints * 0.1);
+
+            if (CurrentHealthPoints >= HealthPoints) CurrentHealthPoints = HealthPoints;
+        } 
     }
 }

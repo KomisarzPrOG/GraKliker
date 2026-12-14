@@ -4,7 +4,7 @@
     {
         public string Name { get; protected set; }
         public int HealthPoints { get; protected set; }
-        public int CurrentHealthPoints { get; protected set; }
+        public int CurrentHealthPoints { get;  set; }
         public int Strength { get; protected set; }
         public int Defence { get; protected set; }
 
@@ -54,16 +54,7 @@
 
             CurrentHealthPoints -= damage;
 
-            if (CurrentHealthPoints <= 0) Die();
             return damage;
-        }
-
-        /// <summary>
-        /// Metoda wywoływana przy zejściu życia do 0. Usuwa istotę z rozgrywki. 
-        /// </summary>
-        protected virtual void Die()
-        {
-
         }
     }
 }

@@ -57,6 +57,7 @@
                     </FlexLayout.GestureRecognizers>
                     <ProgressBar x:Name="prgBr_enemyHP" WidthRequest="120" Progress="1"  ProgressColor="Red" Margin="20,0,0,0"/>
                     <Image x:Name="img_enemySprite" Source="goblinsprite.png" HeightRequest="180"/>
+                    <ProgressBar x:Name="prgBr_attackCooldown" WidthRequest="60" Progress="1" ProgressColor="Tan" Margin="40,0,0,0"/>
                 </FlexLayout>
             </Grid>
 

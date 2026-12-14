@@ -10,6 +10,8 @@ namespace GraKlikanie
 
         public ObservableCollection<Log> Logs { get; set; } = new ObservableCollection<Log>();
 
+        private IDispatcherTimer _timer;
+
         public MainPage()
         {
             InitializeComponent();
@@ -21,9 +23,30 @@ namespace GraKlikanie
         {
             gameManager = new GameManager(player);
             img_playerSprite.Source = player.CurrentSprite;
+            player.CurrentHealthPoints = 50;
             currentEnemy = gameManager.EnemyQueue[0];
             UpdateUI();
             UpdateQueueIcons();
+
+            _timer = Dispatcher.CreateTimer();
+            _timer.Interval = TimeSpan.FromMilliseconds(100);
+            _timer.Tick += OnGameTick;
+            _timer.Start();
+        }
+
+        private void OnGameTick(object? sender, EventArgs e)
+        {
+            int? damage = gameManager.Tick(0.1f);
+            if (damage is null) return;
+
+            if (damage == 0)
+                AddLog(LogType.Defend, $"Gracz obronił atak {currentEnemy.Name}");
+            else
+                AddLog(LogType.Attack, $"{currentEnemy.Name} zaatakował Gracza i zadał mu {damage} DMG");
+
+            UpdateUI();
+
+            if (gameManager.IsGameOver);
         }
 
         private void OpenInventory(object sender, EventArgs e)
@@ -60,6 +83,8 @@ namespace GraKlikanie
 
             if (currentEnemy.CurrentHealthPoints <= 0)
             {
+                int goldPayout = currentEnemy.GoldPayout;
+                AddLog(LogType.Transaction, $"Zdobyto {goldPayout} G!");
                 currentEnemy = gameManager.NextEnemy();
                 UpdateQueueIcons();
             }
@@ -72,6 +97,7 @@ namespace GraKlikanie
             prgBr_enemyHP.Progress = (double)currentEnemy.CurrentHealthPoints / currentEnemy.HealthPoints;
             img_enemySprite.Source = currentEnemy.EnemySprite;
             prgBr_playerHP.Progress = (double)player.CurrentHealthPoints / player.HealthPoints;
+            prgBr_attackCooldown.Progress = (double)currentEnemy.CooldownProgress;
 
             lbl_waveCount.Text = "Wave: " + gameManager.Wave.ToString();
 
