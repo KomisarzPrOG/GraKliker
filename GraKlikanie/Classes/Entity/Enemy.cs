@@ -14,6 +14,7 @@
             _dodgeChance = dodgeChance;
             GoldPayout = goldPayout;
             AttackInterval = attackInterval;
+            _cooldown = attackInterval;
             EnemySprite = enemySprite;
             EnemyIcon = enemyIcon;
         }

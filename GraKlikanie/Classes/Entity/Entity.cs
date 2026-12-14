@@ -4,7 +4,7 @@
     {
         public string Name { get; protected set; }
         public int HealthPoints { get; protected set; }
-        public int CurrentHealthPoints { get;  set; }
+        public int CurrentHealthPoints { get; protected set; }
         public int Strength { get; protected set; }
         public int Defence { get; protected set; }
 
@@ -52,7 +52,7 @@
             damage -= (int)(Defence * (1.0 - armorIgnore));
             damage = Math.Max(0, damage);
 
-            CurrentHealthPoints -= damage;
+            CurrentHealthPoints = Math.Max(0, CurrentHealthPoints - damage);
 
             return damage;
         }

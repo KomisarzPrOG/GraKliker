@@ -4,7 +4,7 @@ namespace GraKlikanie
 {
     public partial class MainPage : ContentPage
     {
-        Player player = new Player();
+        Player player;
         GameManager gameManager;
         Enemy currentEnemy;
 
@@ -16,27 +16,29 @@ namespace GraKlikanie
         {
             InitializeComponent();
             BindingContext = this;
+            _timer = Dispatcher.CreateTimer();
+            _timer.Interval = TimeSpan.FromMilliseconds(100);
+            _timer.Tick += OnGameTick;
             StartGame();
         }
 
         public void StartGame()
         {
+            Logs.Clear();
+            player = new Player();
             gameManager = new GameManager(player);
             img_playerSprite.Source = player.CurrentSprite;
-            player.CurrentHealthPoints = 50;
             currentEnemy = gameManager.EnemyQueue[0];
             UpdateUI();
             UpdateQueueIcons();
 
-            _timer = Dispatcher.CreateTimer();
-            _timer.Interval = TimeSpan.FromMilliseconds(100);
-            _timer.Tick += OnGameTick;
             _timer.Start();
         }
 
         private void OnGameTick(object? sender, EventArgs e)
         {
             int? damage = gameManager.Tick(0.1f);
+            prgBr_attackCooldown.Progress = (double)currentEnemy.CooldownProgress;
             if (damage is null) return;
 
             if (damage == 0)
@@ -44,9 +46,20 @@ namespace GraKlikanie
             else
                 AddLog(LogType.Attack, $"{currentEnemy.Name} zaatakował Gracza i zadał mu {damage} DMG");
 
-            UpdateUI();
+            if (gameManager.IsGameOver) EndGame();
+        }
 
-            if (gameManager.IsGameOver);
+        private void EndGame()
+        {
+            _timer.Stop();
+            lbl_gameInfo.Text = $"Dotarłeś do fali {gameManager.Wave} i zdobyłeś {player.Gold}";
+            grd_gameOver.IsVisible = true;
+        }
+
+        private void RestartGame(object sender, EventArgs e)
+        {
+            grd_gameOver.IsVisible = false;
+            StartGame();
         }
 
         private void OpenInventory(object sender, EventArgs e)
@@ -72,6 +85,8 @@ namespace GraKlikanie
 
         private void OnEnemyTapped(object sender, TappedEventArgs e)
         {
+            if (gameManager.IsGameOver) return;
+
             int damage = player.Attack(currentEnemy);
 
             switch(damage)
@@ -135,5 +150,6 @@ namespace GraKlikanie
             Logs.Insert(0, newLog);
             if (Logs.Count > 50) Logs.RemoveAt(Logs.Count - 1);
         }
+
     }
 }

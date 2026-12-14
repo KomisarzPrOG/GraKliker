@@ -135,6 +135,15 @@
             <Button Text="Logs" WidthRequest="100" Clicked="OpenLogs"/>
             <Button Text="Statistics" WidthRequest="100" Clicked="OpenStatistics"/>
         </FlexLayout>
+
+        <Grid x:Name="grd_gameOver" Grid.RowSpan="4" IsVisible="Collapse"
+              BackgroundColor="#CC0000">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="KONIEC GRY" FontAttributes="Bold" FontSize="36" TextColor="White" HorizontalTextAlignment="Center"/>
+                <Label x:Name="lbl_gameInfo" TextColor="White" FontSize="18" HorizontalTextAlignment="Center"/>
+                <Button Text="Nowa gra" Clicked="RestartGame"/>
+            </VerticalStackLayout>
+        </Grid>
     </Grid>
 
 </ContentPage>

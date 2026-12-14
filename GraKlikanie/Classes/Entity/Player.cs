@@ -47,14 +47,6 @@
             return base.ReceiveDamage(damage, armorIgnore);
         }
 
-        /// <summary>
-        /// Metoda wywoływana przy zejściu życia do 0. Po jej wywołaniu pojawia się ekran końcowy gry.
-        /// </summary>
-        public void GameOver()
-        {
-            // TODO: add gameover 
-        }
-
         public void EquipWeapon(Weapon weapon)
         {
             EquipedWeapon = weapon;
