@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Diagnostics;
 
 namespace GraKlikanie
 {
@@ -11,6 +12,7 @@ namespace GraKlikanie
         public ObservableCollection<Log> Logs { get; set; } = new ObservableCollection<Log>();
 
         private IDispatcherTimer _timer;
+        private int _equipedWeaponIndex;
 
         public MainPage()
         {
@@ -26,6 +28,8 @@ namespace GraKlikanie
         {
             Logs.Clear();
             player = new Player();
+            _equipedWeaponIndex = 0;
+            player.Gold = 500;
             gameManager = new GameManager(player);
             img_playerSprite.Source = player.CurrentSprite;
             currentEnemy = gameManager.EnemyQueue[0];
@@ -102,10 +106,24 @@ namespace GraKlikanie
             {
                 int goldPayout = currentEnemy.GoldPayout;
                 AddLog(LogType.Transaction, $"Zdobyto {goldPayout} G!");
+                AddLog(LogType.Attack, $"Gracz zabił {currentEnemy.Name}");
                 currentEnemy = gameManager.NextEnemy();
                 UpdateQueueIcons();
             }
 
+            UpdateUI();
+        }
+
+        private void UpgradeWeapon(object sender, EventArgs e)
+        {
+            if (sender is not Element element || !int.TryParse(element.ClassId, out int index)) return;
+
+            Weapon weapon = player.Weapons[index];
+            int cost = weapon.UpgradeCost;
+            if (player.UpgradeWeapon(weapon))
+            {
+                AddLog(LogType.Transaction, $"Ulepszono {weapon.Name} za {cost} do poziomu {weapon.Level}");
+            }
             UpdateUI();
         }
 
@@ -115,6 +133,7 @@ namespace GraKlikanie
             img_enemySprite.Source = currentEnemy.EnemySprite;
             prgBr_playerHP.Progress = (double)player.CurrentHealthPoints / player.HealthPoints;
             prgBr_attackCooldown.Progress = (double)currentEnemy.CooldownProgress;
+            img_playerSprite.Source = player.CurrentSprite;
 
             lbl_waveCount.Text = "Wave: " + gameManager.Wave.ToString();
 
@@ -124,6 +143,10 @@ namespace GraKlikanie
 
             lbl_goldCount.Text = player.Gold.ToString() + " G";
 
+            lbl_swordLvl.Text = "LV: " + player.Weapons[0].Level;
+            lbl_bowLvl.Text = "LV: " + player.Weapons[1].Level;
+            lbl_staffLvl.Text = "LV: " + player.Weapons[2].Level;
+
             lbl_swordStat.Text = "DMG: " + player.Weapons[0].Attack.ToString();
             lbl_bowStat.Text = "DMG: " + player.Weapons[1].Attack.ToString();
             lbl_staffStat.Text = "DMG: " + player.Weapons[2].Attack.ToString();
@@ -131,22 +154,30 @@ namespace GraKlikanie
             btn_swordUpgrade.Text = $"Upgrade {player.Weapons[0].UpgradeCost.ToString()} G";
             btn_bowUpgrade.Text = $"Upgrade {player.Weapons[1].UpgradeCost.ToString()} G";
             btn_staffUpgrade.Text = $"Upgrade {player.Weapons[2].UpgradeCost.ToString()} G";
-        }
 
-        private void UpgradeSword(object sender, EventArgs e)
-        {
-            player.Gold -= player.Weapons[0].Upgrade(player.Gold);
-            UpdateUI();
-        }
-        private void UpgradeBow(object sender, EventArgs e)
-        {
-            player.Gold -= player.Weapons[1].Upgrade(player.Gold);
-            UpdateUI();
-        }
-        private void UpgradeStaff(object sender, EventArgs e)
-        {
-            player.Gold -= player.Weapons[2].Upgrade(player.Gold);
-            UpdateUI();
+
+            btn_swordUpgrade.IsEnabled = player.Gold >= player.Weapons[0].UpgradeCost;
+            btn_bowUpgrade.IsEnabled = player.Gold >= player.Weapons[1].UpgradeCost;
+            btn_staffUpgrade.IsEnabled = player.Gold >= player.Weapons[2].UpgradeCost;
+
+            switch(_equipedWeaponIndex)
+            {
+                case 0:
+                    flxLt_sword.BackgroundColor = Color.FromRgba(238, 238, 238, 100);
+                    flxLt_bow.BackgroundColor = Colors.Transparent;
+                    flxLt_staff.BackgroundColor = Colors.Transparent;
+                    break;
+                case 1:
+                    flxLt_sword.BackgroundColor = Colors.Transparent;
+                    flxLt_bow.BackgroundColor = Color.FromRgba(238, 238, 238, 100);
+                    flxLt_staff.BackgroundColor = Colors.Transparent;
+                    break;
+                case 2:
+                    flxLt_sword.BackgroundColor = Colors.Transparent;
+                    flxLt_bow.BackgroundColor = Colors.Transparent;
+                    flxLt_staff.BackgroundColor = Color.FromRgba(238, 238, 238, 100);
+                    break;
+            }
         }
 
         private void UpdateQueueIcons()
@@ -177,5 +208,13 @@ namespace GraKlikanie
             if (Logs.Count > 50) Logs.RemoveAt(Logs.Count - 1);
         }
 
+        private void EquipWeapon(object sender, TappedEventArgs e)
+        {
+            if (sender is not Element element || !int.TryParse(element.ClassId, out int index)) return;
+            
+            player.EquipWeapon(player.Weapons[index]);
+            _equipedWeaponIndex = index;
+            UpdateUI();
+        }
     }
 }

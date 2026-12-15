@@ -34,13 +34,11 @@
 
         public abstract int GetDamageAgainstEnemy(Enemy target);
 
-        public int Upgrade(int goldAmount)
+        public virtual void LevelUp()
         {
-            if (goldAmount < UpgradeCost) return 0;
-
             Level++;
-            UpgradeCost = (int)(_baseCost * Math.Pow(1.15, Level));
-            return goldAmount;
+            Attack++;
+            UpgradeCost = (int)(_baseCost * Math.Pow(1.15, Level-1));
         }
     }
 }

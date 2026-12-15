@@ -62,5 +62,14 @@
 
             if (CurrentHealthPoints >= HealthPoints) CurrentHealthPoints = HealthPoints;
         } 
+
+        public bool UpgradeWeapon(Weapon weapon)
+        {
+            if (Gold < weapon.UpgradeCost) return false;
+
+            Gold -= weapon.UpgradeCost;
+            weapon.LevelUp();
+            return true;
+        }
     }
 }

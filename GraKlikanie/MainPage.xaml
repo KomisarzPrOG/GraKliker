@@ -70,30 +70,55 @@
             <ScrollView x:Name="scrlVw_inventory" BackgroundColor="ForestGreen"
                         IsVisible="Visible" Margin="5" Padding="5">
                 <VerticalStackLayout>
-                    <FlexLayout x:Name="flxLt_sword" Direction="Row">
-                        <Image Source="swordiconsprite.png" WidthRequest="100"/>
+                    <FlexLayout x:Name="flxLt_sword" Direction="Row" ClassId="0" BackgroundColor="#EEE">
+                        <!--<FlexLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="EquipWeapon"/>
+                        </FlexLayout.GestureRecognizers>-->
+                        <Image Source="swordiconsprite.png" WidthRequest="100" ClassId="0" BackgroundColor="Transparent">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="EquipWeapon"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+
 
                         <FlexLayout Direction="Column">
-                            <Label x:Name="lbl_swordStat" Text="DMG: 10"/>
-                            <Button x:Name="btn_swordUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeSword"/>
+                            <HorizontalStackLayout>
+                                <Label x:Name="lbl_swordLvl" Text="LV: 1"/>
+                                <Label x:Name="lbl_swordStat" Text="DMG: 10"/>
+                            </HorizontalStackLayout>
+                            <Button x:Name="btn_swordUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeWeapon" ClassId="0"/>
                         </FlexLayout>
                     </FlexLayout>
 
-                    <FlexLayout x:Name="flxLt_bow" Direction="Row">
-                        <Image Source="bowiconsprite.png" WidthRequest="100"/>
+                    <FlexLayout x:Name="flxLt_bow" Direction="Row" ClassId="1" BackgroundColor="Transparent">
+                        <Image Source="bowiconsprite.png" WidthRequest="100" ClassId="1" BackgroundColor="Transparent">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="EquipWeapon"/>
+                            </Image.GestureRecognizers>
+                        </Image>
 
                         <FlexLayout Direction="Column">
-                            <Label x:Name="lbl_bowStat" Text="DMG: 10"/>
-                            <Button x:Name="btn_bowUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeBow"/>
+                            <HorizontalStackLayout>
+                                <Label x:Name="lbl_bowLvl" Text="LV: 1"/>
+                                <Label x:Name="lbl_bowStat" Text="DMG: 10"/>
+                            </HorizontalStackLayout>
+                            <Button x:Name="btn_bowUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeWeapon" ClassId="1"/>
                         </FlexLayout>
                     </FlexLayout>
 
-                    <FlexLayout x:Name="flxLt_staff" Direction="Row">
-                        <Image Source="stafficonsprite.png" WidthRequest="100"/>
+                    <FlexLayout x:Name="flxLt_staff" Direction="Row" ClassId="2" BackgroundColor="Transparent">
+                        <Image Source="stafficonsprite.png" WidthRequest="100" ClassId="2" BackgroundColor="Transparent">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="EquipWeapon"/>
+                            </Image.GestureRecognizers>
+                        </Image>
 
                         <FlexLayout Direction="Column">
-                            <Label x:Name="lbl_staffStat" Text="DMG: 10"/>
-                            <Button x:Name="btn_staffUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeStaff"/>
+                            <HorizontalStackLayout>
+                                <Label x:Name="lbl_staffLvl" Text="LV: 1"/>
+                                <Label x:Name="lbl_staffStat" Text="DMG: 10"/>
+                            </HorizontalStackLayout>
+                            <Button x:Name="btn_staffUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeWeapon" ClassId="2"/>
                         </FlexLayout>
                     </FlexLayout>
                 </VerticalStackLayout>
