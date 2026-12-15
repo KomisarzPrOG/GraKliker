@@ -46,13 +46,15 @@ namespace GraKlikanie
             else
                 AddLog(LogType.Attack, $"{currentEnemy.Name} zaatakował Gracza i zadał mu {damage} DMG");
 
+            UpdateUI();
+
             if (gameManager.IsGameOver) EndGame();
         }
 
         private void EndGame()
         {
             _timer.Stop();
-            lbl_gameInfo.Text = $"Dotarłeś do fali {gameManager.Wave} i zdobyłeś {player.Gold}";
+            lbl_gameInfo.Text = $"Dotarłeś do fali {gameManager.Wave} i zdobyłeś {player.Gold} G";
             grd_gameOver.IsVisible = true;
         }
 
@@ -121,6 +123,30 @@ namespace GraKlikanie
             lbl_statsDF.Text = "DEF: " + player.Defence.ToString();
 
             lbl_goldCount.Text = player.Gold.ToString() + " G";
+
+            lbl_swordStat.Text = "DMG: " + player.Weapons[0].Attack.ToString();
+            lbl_bowStat.Text = "DMG: " + player.Weapons[1].Attack.ToString();
+            lbl_staffStat.Text = "DMG: " + player.Weapons[2].Attack.ToString();
+
+            btn_swordUpgrade.Text = $"Upgrade {player.Weapons[0].UpgradeCost.ToString()} G";
+            btn_bowUpgrade.Text = $"Upgrade {player.Weapons[1].UpgradeCost.ToString()} G";
+            btn_staffUpgrade.Text = $"Upgrade {player.Weapons[2].UpgradeCost.ToString()} G";
+        }
+
+        private void UpgradeSword(object sender, EventArgs e)
+        {
+            player.Gold -= player.Weapons[0].Upgrade(player.Gold);
+            UpdateUI();
+        }
+        private void UpgradeBow(object sender, EventArgs e)
+        {
+            player.Gold -= player.Weapons[1].Upgrade(player.Gold);
+            UpdateUI();
+        }
+        private void UpgradeStaff(object sender, EventArgs e)
+        {
+            player.Gold -= player.Weapons[2].Upgrade(player.Gold);
+            UpdateUI();
         }
 
         private void UpdateQueueIcons()

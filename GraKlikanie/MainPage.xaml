@@ -68,35 +68,32 @@
             Direction="Row">
             <!--Inventory menu-->
             <ScrollView x:Name="scrlVw_inventory" BackgroundColor="ForestGreen"
-                        IsVisible="Collapse" Margin="5" Padding="5">
+                        IsVisible="Visible" Margin="5" Padding="5">
                 <VerticalStackLayout>
-                    <FlexLayout Direction="Row">
+                    <FlexLayout x:Name="flxLt_sword" Direction="Row">
                         <Image Source="swordiconsprite.png" WidthRequest="100"/>
 
                         <FlexLayout Direction="Column">
-                            <Label Text="DMG: 10"/>
-                            <Label Text="ATS: 10"/>
-                            <Button Text="Upgrade XYZ G"/>
+                            <Label x:Name="lbl_swordStat" Text="DMG: 10"/>
+                            <Button x:Name="btn_swordUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeSword"/>
                         </FlexLayout>
                     </FlexLayout>
 
-                    <FlexLayout Direction="Row">
+                    <FlexLayout x:Name="flxLt_bow" Direction="Row">
                         <Image Source="bowiconsprite.png" WidthRequest="100"/>
 
                         <FlexLayout Direction="Column">
-                            <Label Text="DMG: 10"/>
-                            <Label Text="PIR: 10"/>
-                            <Button Text="Upgrade XYZ G"/>
+                            <Label x:Name="lbl_bowStat" Text="DMG: 10"/>
+                            <Button x:Name="btn_bowUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeBow"/>
                         </FlexLayout>
                     </FlexLayout>
 
-                    <FlexLayout Direction="Row">
+                    <FlexLayout x:Name="flxLt_staff" Direction="Row">
                         <Image Source="stafficonsprite.png" WidthRequest="100"/>
 
                         <FlexLayout Direction="Column">
-                            <Label Text="DMG: 10"/>
-                            <Label Text="MAG: 10"/>
-                            <Button Text="Upgrade XYZ G"/>
+                            <Label x:Name="lbl_staffStat" Text="DMG: 10"/>
+                            <Button x:Name="btn_staffUpgrade" Text="Upgrade XYZ G" Clicked="UpgradeStaff"/>
                         </FlexLayout>
                     </FlexLayout>
                 </VerticalStackLayout>
@@ -104,7 +101,7 @@
 
             <!--Log menu-->
             <ScrollView x:Name="scrlVw_logs" BackgroundColor="MediumVioletRed"
-                        IsVisible="Visible" Margin="5" Padding="5">
+                        IsVisible="Collapse" Margin="5" Padding="5">
                 <CollectionView ItemsSource="{Binding Logs}">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
@@ -137,7 +134,7 @@
         </FlexLayout>
 
         <Grid x:Name="grd_gameOver" Grid.RowSpan="4" IsVisible="Collapse"
-              BackgroundColor="#CC0000">
+              BackgroundColor="#CC000000">
             <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
                 <Label Text="KONIEC GRY" FontAttributes="Bold" FontSize="36" TextColor="White" HorizontalTextAlignment="Center"/>
                 <Label x:Name="lbl_gameInfo" TextColor="White" FontSize="18" HorizontalTextAlignment="Center"/>
