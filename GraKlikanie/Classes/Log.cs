@@ -1,6 +1,6 @@
 ﻿namespace GraKlikanie
 {
-    public enum LogType { Attack, Dodge, Defend, Transaction }
+    public enum LogType { Attack, Dodge, Defend, Transaction, Death }
     public class Log
     {
 
@@ -12,6 +12,7 @@
             LogType.Transaction => "logtransactionicon",
             LogType.Dodge => "logdodgeicon",
             LogType.Defend => "logdefendicon",
+            LogType.Death => "logdeathicon",
             _ => "logattackicon"
         };
 

@@ -29,7 +29,6 @@ namespace GraKlikanie
             Logs.Clear();
             player = new Player();
             _equipedWeaponIndex = 0;
-            player.Gold = 500;
             gameManager = new GameManager(player);
             img_playerSprite.Source = player.CurrentSprite;
             currentEnemy = gameManager.EnemyQueue[0];
@@ -59,6 +58,7 @@ namespace GraKlikanie
         {
             _timer.Stop();
             lbl_gameInfo.Text = $"Dotarłeś do fali {gameManager.Wave} i zdobyłeś {player.Gold} G";
+            AddLog(LogType.Death, "Gracz umarł");
             grd_gameOver.IsVisible = true;
         }
 
@@ -106,7 +106,7 @@ namespace GraKlikanie
             {
                 int goldPayout = currentEnemy.GoldPayout;
                 AddLog(LogType.Transaction, $"Zdobyto {goldPayout} G!");
-                AddLog(LogType.Attack, $"Gracz zabił {currentEnemy.Name}");
+                AddLog(LogType.Death, $"Gracz zabił {currentEnemy.Name}");
                 currentEnemy = gameManager.NextEnemy();
                 UpdateQueueIcons();
             }
