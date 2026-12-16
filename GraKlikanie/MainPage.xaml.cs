@@ -13,6 +13,7 @@ namespace GraKlikanie
 
         private IDispatcherTimer _timer;
         private int _equipedWeaponIndex;
+        private static readonly Color SelectedTileColor = Color.FromRgba(238, 238, 238, 100);
 
         public MainPage()
         {
@@ -105,8 +106,8 @@ namespace GraKlikanie
             if (currentEnemy.CurrentHealthPoints <= 0)
             {
                 int goldPayout = currentEnemy.GoldPayout;
-                AddLog(LogType.Transaction, $"Zdobyto {goldPayout} G!");
                 AddLog(LogType.Death, $"Gracz zabił {currentEnemy.Name}");
+                AddLog(LogType.Transaction, $"Zdobyto {goldPayout} G!");
                 currentEnemy = gameManager.NextEnemy();
                 UpdateQueueIcons();
             }
@@ -129,54 +130,71 @@ namespace GraKlikanie
 
         private void UpdateUI()
         {
-            prgBr_enemyHP.Progress = (double)currentEnemy.CurrentHealthPoints / currentEnemy.HealthPoints;
-            img_enemySprite.Source = currentEnemy.EnemySprite;
+            UpdateBattleUI();
+            UpdateHeaderUI();
+            UpdateStatsUI();
+            UpdateInventoryUI();
+        }
+
+
+        private void UpdateBattleUI()
+        {
             prgBr_playerHP.Progress = (double)player.CurrentHealthPoints / player.HealthPoints;
-            prgBr_attackCooldown.Progress = (double)currentEnemy.CooldownProgress;
+            prgBr_enemyHP.Progress = (double)currentEnemy.CurrentHealthPoints / currentEnemy.HealthPoints;
+            prgBr_attackCooldown.Progress = currentEnemy.CooldownProgress;
+
             img_playerSprite.Source = player.CurrentSprite;
-
-            lbl_waveCount.Text = "Wave: " + gameManager.Wave.ToString();
-
-            lbl_statsHP.Text = $"{player.CurrentHealthPoints} / {player.HealthPoints.ToString()} HP";
-            lbl_statsAT.Text = "ATK: " + player.Strength.ToString();
-            lbl_statsDF.Text = "DEF: " + player.Defence.ToString();
-
-            lbl_goldCount.Text = player.Gold.ToString() + " G";
-
-            lbl_swordLvl.Text = "LV: " + player.Weapons[0].Level;
-            lbl_bowLvl.Text = "LV: " + player.Weapons[1].Level;
-            lbl_staffLvl.Text = "LV: " + player.Weapons[2].Level;
-
-            lbl_swordStat.Text = "DMG: " + player.Weapons[0].Attack.ToString();
-            lbl_bowStat.Text = "DMG: " + player.Weapons[1].Attack.ToString();
-            lbl_staffStat.Text = "DMG: " + player.Weapons[2].Attack.ToString();
-
-            btn_swordUpgrade.Text = $"Upgrade {player.Weapons[0].UpgradeCost.ToString()} G";
-            btn_bowUpgrade.Text = $"Upgrade {player.Weapons[1].UpgradeCost.ToString()} G";
-            btn_staffUpgrade.Text = $"Upgrade {player.Weapons[2].UpgradeCost.ToString()} G";
+            img_enemySprite.Source = currentEnemy.EnemySprite;
+        }
 
 
-            btn_swordUpgrade.IsEnabled = player.Gold >= player.Weapons[0].UpgradeCost;
-            btn_bowUpgrade.IsEnabled = player.Gold >= player.Weapons[1].UpgradeCost;
-            btn_staffUpgrade.IsEnabled = player.Gold >= player.Weapons[2].UpgradeCost;
+        private void UpdateHeaderUI()
+        {
+            lbl_waveCount.Text = $"Wave: {gameManager.Wave}";
+            lbl_goldCount.Text = $"{player.Gold} G";
+        }
 
-            switch(_equipedWeaponIndex)
+
+        private void UpdateStatsUI()
+        {
+            lbl_statsHP.Text = $"HP: {player.CurrentHealthPoints} / {player.HealthPoints}";
+            lbl_statsAT.Text = $"ATK: {player.Strength}";
+            lbl_statsDF.Text = $"DEF: {player.Defence}";
+
+            lbl_statsHPLvl.Text = $"LV: {player.HealthLevel}  (+5 HP za poziom)";
+            lbl_statsATLvl.Text = $"LV: {player.StrengthLevel}  (+1 ATK za poziom)";
+            lbl_statsDFLvl.Text = $"LV: {player.DefenceLevel}  (+1 DEF za poziom)";
+
+            btn_upgradeHealth.Text = $"Upgrade {player.HealthCost} G";
+            btn_upgradeStrength.Text = $"Upgrade {player.StrengthCost} G";
+            btn_upgradeDefence.Text = $"Upgrade {player.DefenceCost} G";
+
+            btn_upgradeHealth.IsEnabled = player.Gold >= player.HealthCost;
+            btn_upgradeStrength.IsEnabled = player.Gold >= player.StrengthCost;
+            btn_upgradeDefence.IsEnabled = player.Gold >= player.DefenceCost;
+        }
+
+
+        private void UpdateInventoryUI()
+        {
+            Label[] levelLabels = { lbl_swordLvl, lbl_bowLvl, lbl_staffLvl };
+            Label[] statLabels = { lbl_swordStat, lbl_bowStat, lbl_staffStat };
+            Button[] upgradeButtons = { btn_swordUpgrade, btn_bowUpgrade, btn_staffUpgrade };
+            VisualElement[] tiles = { flxLt_sword, flxLt_bow, flxLt_staff };
+
+            for (int i = 0; i < player.Weapons.Count; i++)
             {
-                case 0:
-                    flxLt_sword.BackgroundColor = Color.FromRgba(238, 238, 238, 100);
-                    flxLt_bow.BackgroundColor = Colors.Transparent;
-                    flxLt_staff.BackgroundColor = Colors.Transparent;
-                    break;
-                case 1:
-                    flxLt_sword.BackgroundColor = Colors.Transparent;
-                    flxLt_bow.BackgroundColor = Color.FromRgba(238, 238, 238, 100);
-                    flxLt_staff.BackgroundColor = Colors.Transparent;
-                    break;
-                case 2:
-                    flxLt_sword.BackgroundColor = Colors.Transparent;
-                    flxLt_bow.BackgroundColor = Colors.Transparent;
-                    flxLt_staff.BackgroundColor = Color.FromRgba(238, 238, 238, 100);
-                    break;
+                Weapon weapon = player.Weapons[i];
+
+                levelLabels[i].Text = $"LV: {weapon.Level}";
+                statLabels[i].Text = $"DMG: {weapon.Attack}";
+
+                upgradeButtons[i].Text = $"Upgrade {weapon.UpgradeCost} G";
+                upgradeButtons[i].IsEnabled = player.Gold >= weapon.UpgradeCost;
+
+                tiles[i].BackgroundColor = weapon == player.EquipedWeapon
+                    ? SelectedTileColor
+                    : Colors.Transparent;
             }
         }
 
@@ -214,6 +232,18 @@ namespace GraKlikanie
             
             player.EquipWeapon(player.Weapons[index]);
             _equipedWeaponIndex = index;
+            UpdateUI();
+        }
+
+        private void UpgradeStrength(object sender, EventArgs e) => UpgradeStat("Siłę", player.StrengthCost, player.UpgradeStrength);
+        private void UpgradeDefence(object sender, EventArgs e) => UpgradeStat("Obronę", player.DefenceCost, player.UpgradeDefence);
+        private void UpgradeHealth(object sender, EventArgs e) => UpgradeStat("Zdrowie", player.HealthCost, player.UpgradeHealth);
+
+        private void UpgradeStat(string name, int cost, Func<bool> upgrade)
+        {
+            if (upgrade())
+                AddLog(LogType.Transaction, $"Ulepszono {name} za {cost} G");
+
             UpdateUI();
         }
     }

@@ -6,6 +6,16 @@
         public Weapon EquipedWeapon { get; set; }
         public List<Weapon> Weapons { get; set; }
         public string CurrentSprite { get; set; }
+        private const int StatBaseCost = 40;
+        private const int HealthPerLevel = 5;
+
+        public int StrengthLevel { get; private set; } = 1;
+        public int DefenceLevel { get; private set; } = 1;
+        public int HealthLevel { get; private set; } = 1;
+
+        public int StrengthCost => GetStatCost(StrengthLevel);
+        public int DefenceCost => GetStatCost(DefenceLevel);
+        public int HealthCost => GetStatCost(HealthLevel);
 
         /// <summary>
         /// Konstruktor
@@ -69,6 +79,40 @@
 
             Gold -= weapon.UpgradeCost;
             weapon.LevelUp();
+            return true;
+        }
+
+        private static int GetStatCost(int level) => (int)(StatBaseCost * Math.Pow(1.15, level - 1));
+
+        private bool TryPay(int cost)
+        {
+            if (Gold < cost) return false;
+            Gold -= cost;
+            return true;
+        }
+
+        public bool UpgradeStrength()
+        {
+            if (!TryPay(StrengthCost)) return false;
+            StrengthLevel++;
+            Strength++;
+            return true;
+        }
+
+        public bool UpgradeDefence()
+        {
+            if (!TryPay(DefenceCost)) return false;
+            DefenceLevel++;
+            Defence++;
+            return true;
+        }
+
+        public bool UpgradeHealth()
+        {
+            if (!TryPay(HealthCost)) return false;
+            HealthLevel++;
+            HealthPoints += HealthPerLevel;
+            CurrentHealthPoints += HealthPerLevel;
             return true;
         }
     }

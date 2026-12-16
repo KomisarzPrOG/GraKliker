@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="GraKlikanie/GraKlikanie.csproj" />
+  <Project Path="GraKlikanie/GraKlikanie.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

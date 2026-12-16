@@ -145,11 +145,44 @@
 
             <!--Stats menu-->
             <ScrollView x:Name="scrlVw_stats" BackgroundColor="DarkCyan"
-                        IsVisible="Collapse" Margin="5" Padding="5">
-                <VerticalStackLayout>
-                    <Label x:Name="lbl_statsHP" Text="HP: 10"/>
-                    <Label x:Name="lbl_statsAT" Text="AT: 10"/>
-                    <Label x:Name="lbl_statsDF" Text="DF: 10"/>
+            IsVisible="Collapse" Margin="5" Padding="5">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Statystyki" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+
+                    <!--Zdrowie-->
+                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="#33FFFFFF" Padding="8">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label x:Name="lbl_statsHP" Text="HP: 15 / 15" FontSize="18"
+                       FontAttributes="Bold" TextColor="White"/>
+                            <Label x:Name="lbl_statsHPLvl" Text="LV: 1" TextColor="#DDFFFFFF"/>
+                        </VerticalStackLayout>
+                        <Button x:Name="btn_upgradeHealth" Grid.Column="1" Text="Upgrade"
+                    Clicked="UpgradeHealth" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!--Siła-->
+                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="#33FFFFFF" Padding="8">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label x:Name="lbl_statsAT" Text="ATK: 1" FontSize="18"
+                       FontAttributes="Bold" TextColor="White"/>
+                            <Label x:Name="lbl_statsATLvl" Text="LV: 1" TextColor="#DDFFFFFF"/>
+                        </VerticalStackLayout>
+                        <Button x:Name="btn_upgradeStrength" Grid.Column="1" Text="Upgrade"
+                    Clicked="UpgradeStrength" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!--Obrona-->
+                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="#33FFFFFF" Padding="8">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label x:Name="lbl_statsDF" Text="DEF: 1" FontSize="18"
+                       FontAttributes="Bold" TextColor="White"/>
+                            <Label x:Name="lbl_statsDFLvl" Text="LV: 1" TextColor="#DDFFFFFF"/>
+                        </VerticalStackLayout>
+                        <Button x:Name="btn_upgradeDefence" Grid.Column="1" Text="Upgrade"
+                    Clicked="UpgradeDefence" VerticalOptions="Center"/>
+                    </Grid>
+
                 </VerticalStackLayout>
             </ScrollView>
         </FlexLayout>
