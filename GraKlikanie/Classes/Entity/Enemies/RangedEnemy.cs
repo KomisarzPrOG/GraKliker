@@ -16,7 +16,7 @@
         /// <param name="target">Instacja klasy Entity</param>
         public override int Attack(Entity target)
         {
-            int damage = Strength;
+            int damage = Randomize(Strength);
             float armorIgnore = _pierce;
             return target.ReceiveDamage(damage, armorIgnore);
         }

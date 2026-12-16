@@ -6,6 +6,7 @@
 
         public string Name { get; private set; }
         public int Attack { get; private set; }
+        public float Pierce { get; protected set; }
         public float Multiplier { get; private set; }
         public string WeaponSprite { get; private set; }
 

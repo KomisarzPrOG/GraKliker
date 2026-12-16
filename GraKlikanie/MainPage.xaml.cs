@@ -187,7 +187,9 @@ namespace GraKlikanie
                 Weapon weapon = player.Weapons[i];
 
                 levelLabels[i].Text = $"LV: {weapon.Level}";
-                statLabels[i].Text = $"DMG: {weapon.Attack}";
+                statLabels[i].Text = weapon.Pierce > 0
+                                    ? $"DMG: {weapon.Attack}  PIR: {(int)(weapon.Pierce * 100)}%"
+                                    : $"DMG: {weapon.Attack}";
 
                 upgradeButtons[i].Text = $"Upgrade {weapon.UpgradeCost} G";
                 upgradeButtons[i].IsEnabled = player.Gold >= weapon.UpgradeCost;

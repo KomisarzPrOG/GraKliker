@@ -29,12 +29,20 @@
         }
 
         /// <summary>
-        /// Metoda do zadawania obrażeń innej instacji klasy Entity. Domyślnie zadaje obrażenia równe statystyce siły.
+        /// Losowo zmienia wartość o ±spread (domyślnie 20%, ale co najmniej ±1).
+        /// Wynik nigdy nie jest ujemny.
         /// </summary>
-        /// <param name="target">Instacja klasy Entity</param>
+        protected static int Randomize(int value, float spread = 0.2f)
+        {
+            if (value <= 0) return 0;
+
+            int range = Math.Max(1, (int)Math.Round(value * spread));
+            return Math.Max(0, value + Random.Shared.Next(-range, range + 1));
+        }
+
         public virtual int Attack(Entity target)
         {
-            int damage = Strength;
+            int damage = Randomize(Strength);
             return target.ReceiveDamage(damage);
         }
 

@@ -39,12 +39,11 @@
 
         public override int Attack(Entity target)
         {
-            if(target is not Enemy)
+            if (target is not Enemy enemy)
                 return base.Attack(target);
 
-            int damage = Strength + EquipedWeapon.GetDamageAgainstEnemy((Enemy)target);
-
-            return target.ReceiveDamage(damage);
+            int damage = Randomize(Strength + EquipedWeapon.GetDamageAgainstEnemy(enemy));
+            return enemy.ReceiveDamage(damage, EquipedWeapon.Pierce);
         }
 
         /// <summary>
