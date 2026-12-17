@@ -28,7 +28,7 @@
             (4, w => new RangedEnemy("Kusznik", ScaleHp(32, w), ScaleStr(5, w), ScaleDef(1, w), 0.04f, ScaleGold(18, w), 5.0f, "crosbowmansprite", "crosbowmanicon", 0.5f, false)),
             (4, w => new ArcaneEnemy("Czarnoksiężnik", ScaleHp(18, w), ScaleStr(4, w), ScaleDef(0, w), 0.06f, ScaleGold(16, w), 4.5f, "darkmagesprite", "darkmageicon", ScaleStr(4, w), false)),
             (5, w => new ArcaneEnemy("Paladyn", ScaleHp(52, w), ScaleStr(2, w), ScaleDef(2, w), 0.00f, ScaleGold(22, w), 4.0f, "paladinsprite", "paladinicon", ScaleStr(2, w), false)),
-            (10, w => new MeleeEnemy("Król Goblinów", ScaleHp(80, w-5), ScaleStr(5, w-5), ScaleDef(2, w-5), 0.00f, ScaleGold(100, w-5), 3.0f, "goblinkingsprite", "goblinkingicon", true)),
+            (10, w => new MeleeEnemy("Król Goblinów", ScaleHp(80, w-3), ScaleStr(5, w-3), ScaleDef(2, w-3), 0.00f, ScaleGold(100, w-3), 3.0f, "goblinkingsprite", "goblinkingicon", true)),
         };
 
         private Random _random = new Random();
@@ -45,11 +45,12 @@
         {
             EnemyQueue.Clear();
             var available = _spawner.Where(s => s.MinWave <= Wave).ToList();
+            var availableNoBoss = available.Where(s => s.MinWave != 10).ToList();
 
             if(Wave % 10 != 0)
             {
                 for (int i = 0; i < 6; i++)
-                    EnemyQueue.Add(available.Where(s => s.MinWave != 10).ToList()[_random.Next(available.Count)].Create(Wave));
+                    EnemyQueue.Add(availableNoBoss[_random.Next(availableNoBoss.Count)].Create(Wave));
             }
             else
             {

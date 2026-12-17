@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="GraKlikanie/GraKlikanie.csproj">
-    <Deploy Solution="Debug|*" />
+    <BuildType Project="Release" />
+    <Deploy />
   </Project>
 </Solution>
