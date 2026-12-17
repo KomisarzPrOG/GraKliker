@@ -11,6 +11,10 @@
         {
             wave => new MeleeEnemy("Goblin", 10, Scale(1, wave), Scale(1, wave), 0.02f, Scale(10, wave), 3, "goblinsprite", "goblinicon"),
             wave => new MeleeEnemy("Bandyta", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "banditsprite", "banditicon"),
+            wave => new RangedEnemy("Łucznik", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "archersprite", "archericon", 0.2f),
+            wave => new RangedEnemy("Kusznik", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "crosbowmansprite", "crosbowmanicon", 0.3f),
+            wave => new ArcaneEnemy("Paladyn", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "paladinsprite", "paladinicon", Scale(2, wave)),
+            wave => new ArcaneEnemy("Czarnoksiężnik", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "darkmagesprite", "darkmageicon", Scale(2, wave)),
         };
         private static int Scale(int baseValue, int wave) => (int)(baseValue * (1 + 0.2 * (wave - 1)));
 
