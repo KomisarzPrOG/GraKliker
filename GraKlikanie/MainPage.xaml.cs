@@ -115,6 +115,8 @@ namespace GraKlikanie
 
         private void UpgradeWeapon(object sender, EventArgs e)
         {
+            if (gameManager.IsGameOver) return;
+
             if (sender is not Element element || !int.TryParse(element.ClassId, out int index)) return;
 
             Weapon weapon = player.Weapons[index];
@@ -155,6 +157,7 @@ namespace GraKlikanie
 
         private void UpdateStatsUI()
         {
+            // Player Stats
             lbl_statsHP.Text = $"HP: {player.CurrentHealthPoints} / {player.HealthPoints}";
             lbl_statsAT.Text = $"ATK: {player.Strength}";
             lbl_statsDF.Text = $"DEF: {player.Defence}";
@@ -170,6 +173,13 @@ namespace GraKlikanie
             btn_upgradeHealth.IsEnabled = player.Gold >= player.HealthCost;
             btn_upgradeStrength.IsEnabled = player.Gold >= player.StrengthCost;
             btn_upgradeDefence.IsEnabled = player.Gold >= player.DefenceCost;
+
+            // Enemy Stats
+            lbl_enemyName.Text = currentEnemy.Name;
+            lbl_enemyStatsHP.Text = $"HP: {currentEnemy.CurrentHealthPoints} / {currentEnemy.HealthPoints}";
+            lbl_enemyStatsAT.Text = $"ATK: {currentEnemy.Strength}";
+            lbl_enemyStatsDF.Text = $"DEF: {currentEnemy.Defence}";
+            lbl_enemyStatsG.Text = $"G Payout: {currentEnemy.GoldPayout}";
         }
 
 
@@ -228,18 +238,22 @@ namespace GraKlikanie
 
         private void EquipWeapon(object sender, TappedEventArgs e)
         {
+            if (gameManager.IsGameOver) return;
+
             if (sender is not Element element || !int.TryParse(element.ClassId, out int index)) return;
             
             player.EquipWeapon(player.Weapons[index]);
             UpdateUI();
         }
 
-        private void UpgradeStrength(object sender, EventArgs e) => UpgradeStat("Siłę", player.StrengthCost, player.UpgradeStrength);
-        private void UpgradeDefence(object sender, EventArgs e) => UpgradeStat("Obronę", player.DefenceCost, player.UpgradeDefence);
-        private void UpgradeHealth(object sender, EventArgs e) => UpgradeStat("Zdrowie", player.HealthCost, player.UpgradeHealth);
+        private void UpgradeStrength(object sender, EventArgs e) { if (gameManager.IsGameOver) return; UpgradeStat("Siłę", player.StrengthCost, player.UpgradeStrength); }
+        private void UpgradeDefence(object sender, EventArgs e) { if (gameManager.IsGameOver) return; UpgradeStat("Obronę", player.DefenceCost, player.UpgradeDefence); }
+        private void UpgradeHealth(object sender, EventArgs e) { if (gameManager.IsGameOver) return; UpgradeStat("Zdrowie", player.HealthCost, player.UpgradeHealth); }
 
         private void UpgradeStat(string name, int cost, Func<bool> upgrade)
         {
+            if (gameManager.IsGameOver) return;
+
             if (upgrade())
                 AddLog(LogType.Transaction, $"Ulepszono {name} za {cost} G");
 

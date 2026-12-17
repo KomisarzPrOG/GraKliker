@@ -69,10 +69,10 @@
 
                         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                             <HorizontalStackLayout Spacing="12">
-                                <Label x:Name="lbl_swordLvl" Text="LV: 1"/>
-                                <Label x:Name="lbl_swordStat" Text="DMG: 1"/>
+                                <Label x:Name="lbl_swordLvl" Text="LV: 1" FontSize="18" FontAttributes="Bold"/>
+                                <Label x:Name="lbl_swordStat" Text="DMG: 1" TextColor="{StaticResource Gray300}"/>
                             </HorizontalStackLayout>
-                            <Button x:Name="btn_swordUpgrade" Text="Upgrade" ClassId="0"
+                            <Button x:Name="btn_swordUpgrade" Grid.Column="1" Text="Upgrade" ClassId="0"
                                     Clicked="UpgradeWeapon"/>
                         </VerticalStackLayout>
                     </Grid>
@@ -88,10 +88,10 @@
 
                         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                             <HorizontalStackLayout Spacing="12">
-                                <Label x:Name="lbl_bowLvl" Text="LV: 1"/>
-                                <Label x:Name="lbl_bowStat" Text="DMG: 1"/>
+                                <Label x:Name="lbl_bowLvl" Text="LV: 1" FontSize="18" FontAttributes="Bold"/>
+                                <Label x:Name="lbl_bowStat" Text="DMG: 1 PIR: 1" TextColor="{StaticResource Gray300}"/>
                             </HorizontalStackLayout>
-                            <Button x:Name="btn_bowUpgrade" Text="Upgrade" ClassId="1"
+                            <Button x:Name="btn_bowUpgrade" Grid.Column="1" Text="Upgrade" ClassId="1"
                                     Clicked="UpgradeWeapon"/>
                         </VerticalStackLayout>
                     </Grid>
@@ -107,11 +107,11 @@
 
                         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                             <HorizontalStackLayout Spacing="12">
-                                <Label x:Name="lbl_staffLvl" Text="LV: 1"/>
-                                <Label x:Name="lbl_staffStat" Text="DMG: 1"/>
+                                <Label x:Name="lbl_staffLvl" Text="LV: 1" FontSize="18" FontAttributes="Bold"/>
+                                <Label x:Name="lbl_staffStat" Text="MG: 1" TextColor="{StaticResource Gray300}"/>
                             </HorizontalStackLayout>
-                            <Button x:Name="btn_staffUpgrade" Text="Upgrade" ClassId="2"
-                                    Clicked="UpgradeWeapon"/>
+                            <Button x:Name="btn_staffUpgrade" Grid.Column="1" Text="Upgrade" ClassId="2"
+                                Clicked="UpgradeWeapon"/>
                         </VerticalStackLayout>
                     </Grid>
 
@@ -138,40 +138,78 @@
 
             <!--Statistics-->
             <ScrollView x:Name="scrlVw_stats" IsVisible="False" Padding="4">
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="10">
+                    <!--Gracza-->
+                    <VerticalStackLayout Spacing="8">
 
-                    <Label Text="Statystyki" FontSize="20" FontAttributes="Bold"/>
+                        <Label Text="Statystyki" FontSize="20" FontAttributes="Bold"/>
 
-                    <!--Zdrowie-->
-                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label x:Name="lbl_statsHP" Text="HP: 15 / 15" FontSize="18" FontAttributes="Bold"/>
-                            <Label x:Name="lbl_statsHPLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
-                        </VerticalStackLayout>
-                        <Button x:Name="btn_upgradeHealth" Grid.Column="1" Text="Upgrade"
-                                Clicked="UpgradeHealth" VerticalOptions="Center"/>
-                    </Grid>
+                        <!--Zdrowie-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_statsHP" Text="HP: 15 / 15" FontSize="18" FontAttributes="Bold"/>
+                                <Label x:Name="lbl_statsHPLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
+                            </VerticalStackLayout>
+                            <Button x:Name="btn_upgradeHealth" Grid.Column="1" Text="Upgrade"
+                                    Clicked="UpgradeHealth" VerticalOptions="Center"/>
+                        </Grid>
 
-                    <!--Siła-->
-                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label x:Name="lbl_statsAT" Text="ATK: 1" FontSize="18" FontAttributes="Bold"/>
-                            <Label x:Name="lbl_statsATLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
-                        </VerticalStackLayout>
-                        <Button x:Name="btn_upgradeStrength" Grid.Column="1" Text="Upgrade"
-                                Clicked="UpgradeStrength" VerticalOptions="Center"/>
-                    </Grid>
+                        <!--Siła-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_statsAT" Text="ATK: 1" FontSize="18" FontAttributes="Bold"/>
+                                <Label x:Name="lbl_statsATLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
+                            </VerticalStackLayout>
+                            <Button x:Name="btn_upgradeStrength" Grid.Column="1" Text="Upgrade"
+                                    Clicked="UpgradeStrength" VerticalOptions="Center"/>
+                        </Grid>
 
-                    <!--Obrona-->
-                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
-                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label x:Name="lbl_statsDF" Text="DEF: 1" FontSize="18" FontAttributes="Bold"/>
-                            <Label x:Name="lbl_statsDFLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
-                        </VerticalStackLayout>
-                        <Button x:Name="btn_upgradeDefence" Grid.Column="1" Text="Upgrade"
-                                Clicked="UpgradeDefence" VerticalOptions="Center"/>
-                    </Grid>
+                        <!--Obrona-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_statsDF" Text="DEF: 1" FontSize="18" FontAttributes="Bold"/>
+                                <Label x:Name="lbl_statsDFLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
+                            </VerticalStackLayout>
+                            <Button x:Name="btn_upgradeDefence" Grid.Column="1" Text="Upgrade"
+                                    Clicked="UpgradeDefence" VerticalOptions="Center"/>
+                        </Grid>
 
+                    </VerticalStackLayout>
+                
+                    <!--Aktualnego potwora-->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="Statystyki Potwora" FontSize="20" FontAttributes="Bold"/>
+                        <Label x:Name="lbl_enemyName" Text="Nazwa" FontSize="18"/>
+
+                        <!--Zdrowie-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_enemyStatsHP" Text="HP: 15 / 15" FontSize="18" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!--Siła-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_enemyStatsAT" Text="ATK: 1" FontSize="18" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!--Obrona-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_enemyStatsDF" Text="DEF: 1" FontSize="18" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!--Gold Payout-->
+                        <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label x:Name="lbl_enemyStatsG" Text="G: 1" FontSize="18" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </ScrollView>
         </Grid>

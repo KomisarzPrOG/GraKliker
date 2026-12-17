@@ -9,8 +9,9 @@
         public float AttackInterval { get; set; }
         public string EnemySprite { get; set; }
         public string EnemyIcon { get; set; }
+        public bool IsBoss { get; set; }
 
-        public Enemy(string name, int healthPoints, int strength, int defence, float dodgeChance, int goldPayout, float attackInterval, string enemySprite, string enemyIcon) : base(name, healthPoints, strength, defence)
+        public Enemy(string name, int healthPoints, int strength, int defence, float dodgeChance, int goldPayout, float attackInterval, string enemySprite, string enemyIcon, bool isBoss) : base(name, healthPoints, strength, defence)
         {
             _dodgeChance = dodgeChance;
             GoldPayout = goldPayout;
@@ -18,6 +19,7 @@
             _cooldown = attackInterval;
             EnemySprite = enemySprite;
             EnemyIcon = enemyIcon;
+            IsBoss = isBoss;
         }
 
         /// <summary>

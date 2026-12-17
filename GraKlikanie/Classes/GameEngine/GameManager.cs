@@ -7,16 +7,29 @@
         public bool IsGameOver => Player.CurrentHealthPoints <= 0;
         public List<Enemy> EnemyQueue { get; private set; } = new List<Enemy>();
 
-        private readonly List<Func<int, Enemy>> _spawner = new List<Func<int, Enemy>>
+        private const double HpGrowth = 1.22;
+        private const double StrGrowth = 1.13;
+        private const double DefGrowth = 1.10;
+        private const double GoldGrowth = 1.15;
+
+        private static int Scale(int baseValue, int wave, double growth)
+            => (int)Math.Round(baseValue * Math.Pow(growth, wave - 1));
+
+        private static int ScaleHp(int b, int wave) => Scale(b, wave, HpGrowth);
+        private static int ScaleStr(int b, int wave) => Scale(b, wave, StrGrowth);
+        private static int ScaleDef(int b, int wave) => Scale(b, wave, DefGrowth);
+        private static int ScaleGold(int b, int wave) => Scale(b, wave, GoldGrowth);
+        
+        private readonly List<(int MinWave, Func<int, Enemy> Create)> _spawner = new()
         {
-            wave => new MeleeEnemy("Goblin", 10, Scale(1, wave), Scale(1, wave), 0.02f, Scale(10, wave), 3, "goblinsprite", "goblinicon"),
-            wave => new MeleeEnemy("Bandyta", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "banditsprite", "banditicon"),
-            wave => new RangedEnemy("Łucznik", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "archersprite", "archericon", 0.2f),
-            wave => new RangedEnemy("Kusznik", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "crosbowmansprite", "crosbowmanicon", 0.3f),
-            wave => new ArcaneEnemy("Paladyn", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "paladinsprite", "paladinicon", Scale(2, wave)),
-            wave => new ArcaneEnemy("Czarnoksiężnik", 15, Scale(2, wave), Scale(1, wave), 0.02f, Scale(15, wave), 5, "darkmagesprite", "darkmageicon", Scale(2, wave)),
+            (1, w => new MeleeEnemy("Goblin", ScaleHp(16, w), ScaleStr(2, w), ScaleDef(0, w), 0.05f, ScaleGold(8, w), 2.5f, "goblinsprite", "goblinicon", false)),
+            (2, w => new MeleeEnemy("Bandyta", ScaleHp(28, w), ScaleStr(3, w), ScaleDef(1, w), 0.08f, ScaleGold(14, w), 3.5f, "banditsprite", "banditicon", false)),
+            (3, w => new RangedEnemy("Łucznik", ScaleHp(20, w), ScaleStr(3, w), ScaleDef(0, w), 0.12f, ScaleGold(12, w), 3.0f, "archersprite", "archericon", 0.3f, false)),
+            (4, w => new RangedEnemy("Kusznik", ScaleHp(32, w), ScaleStr(5, w), ScaleDef(1, w), 0.04f, ScaleGold(18, w), 5.0f, "crosbowmansprite", "crosbowmanicon", 0.5f, false)),
+            (4, w => new ArcaneEnemy("Czarnoksiężnik", ScaleHp(18, w), ScaleStr(4, w), ScaleDef(0, w), 0.06f, ScaleGold(16, w), 4.5f, "darkmagesprite", "darkmageicon", ScaleStr(4, w), false)),
+            (5, w => new ArcaneEnemy("Paladyn", ScaleHp(52, w), ScaleStr(2, w), ScaleDef(2, w), 0.00f, ScaleGold(22, w), 4.0f, "paladinsprite", "paladinicon", ScaleStr(2, w), false)),
+            (10, w => new MeleeEnemy("Król Goblinów", ScaleHp(80, w-5), ScaleStr(5, w-5), ScaleDef(2, w-5), 0.00f, ScaleGold(100, w-5), 3.0f, "goblinkingsprite", "goblinkingicon", true)),
         };
-        private static int Scale(int baseValue, int wave) => (int)(baseValue * (1 + 0.2 * (wave - 1)));
 
         private Random _random = new Random();
 
@@ -31,11 +44,16 @@
         public void GenerateQueue()
         {
             EnemyQueue.Clear();
-            for(int i = 0; i < 6; i++)
+            var available = _spawner.Where(s => s.MinWave <= Wave).ToList();
+
+            if(Wave % 10 != 0)
             {
-                int nextIndex = _random.Next(_spawner.Count);
-                var spawn = _spawner[nextIndex];
-                EnemyQueue.Add(spawn(Wave));
+                for (int i = 0; i < 6; i++)
+                    EnemyQueue.Add(available.Where(s => s.MinWave != 10).ToList()[_random.Next(available.Count)].Create(Wave));
+            }
+            else
+            {
+                EnemyQueue.Add(available[6].Create(Wave));
             }
         }
 

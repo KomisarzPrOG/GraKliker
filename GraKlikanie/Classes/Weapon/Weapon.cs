@@ -41,7 +41,7 @@ namespace GraKlikanie
         {
             Level++;
             Attack++;
-            UpgradeCost = (int)(BaseCost * Math.Pow(1.15, Level - 1));
+            UpgradeCost = (int)(BaseCost * Math.Pow(1.35, Level - 1));
         }
     }
 }
