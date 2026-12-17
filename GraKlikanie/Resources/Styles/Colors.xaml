@@ -18,6 +18,14 @@
     <Color x:Key="MidnightBlue">#190649</Color>
     <Color x:Key="OffBlack">#1f1f1f</Color>
 
+    <!-- Paleta gry (ciemny motyw) -->
+    <Color x:Key="Panel">#1B1D2A</Color>
+    <Color x:Key="PanelLight">#2A2D40</Color>
+    <Color x:Key="Arena">#2E3147</Color>
+    <Color x:Key="Gold">#F5B83D</Color>
+    <Color x:Key="Danger">#E5484D</Color>
+    <Color x:Key="Success">#46C38A</Color>
+
     <Color x:Key="Gray100">#E1E1E1</Color>
     <Color x:Key="Gray200">#C8C8C8</Color>
     <Color x:Key="Gray300">#ACACAC</Color>

@@ -3,7 +3,7 @@
     public class Player : Entity
     {
         public int Gold { get; set; }
-        public Weapon EquipedWeapon { get; set; }
+        public Weapon EquippedWeapon { get; set; }
         public List<Weapon> Weapons { get; set; }
         public string CurrentSprite { get; set; }
         private const int StatBaseCost = 40;
@@ -18,7 +18,7 @@
         public int HealthCost => GetStatCost(HealthLevel);
 
         /// <summary>
-        /// Konstruktor
+        /// Tworzy gracza z trzema broniami (miecz, łuk, kostur); domyślnie wyposażonego w miecz.
         /// </summary>
         public Player(string name = "Gracz", int healthPoints = 15, int strength = 1, int defence = 1) : base(name, healthPoints, strength, defence)
         {
@@ -33,7 +33,7 @@
             Weapons.Add(bow);
             Weapons.Add(staff);
 
-            EquipedWeapon = Weapons[0]; // sword
+            EquippedWeapon = Weapons[0]; // sword
             CurrentSprite = Weapons[0].WeaponSprite;
         }
 
@@ -42,23 +42,13 @@
             if (target is not Enemy enemy)
                 return base.Attack(target);
 
-            int damage = Randomize(Strength + EquipedWeapon.GetDamageAgainstEnemy(enemy));
-            return enemy.ReceiveDamage(damage, EquipedWeapon.Pierce);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="damage"></param>
-        /// <param name="armorIgnore"></param>
-        public override int ReceiveDamage(int damage, float armorIgnore = 0)
-        {
-            return base.ReceiveDamage(damage, armorIgnore);
+            int damage = Randomize(Strength + EquippedWeapon.GetDamageAgainstEnemy(enemy));
+            return enemy.ReceiveDamage(damage, EquippedWeapon.Pierce);
         }
 
         public void EquipWeapon(Weapon weapon)
         {
-            EquipedWeapon = weapon;
+            EquippedWeapon = weapon;
             CurrentSprite = weapon.WeaponSprite;
         }
 

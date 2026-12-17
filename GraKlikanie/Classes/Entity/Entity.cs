@@ -1,4 +1,6 @@
-﻿namespace GraKlikanie
+﻿using System.Diagnostics;
+
+namespace GraKlikanie
 {
     public abstract class Entity
     {
@@ -18,14 +20,15 @@
         }
             
         /// <summary>
-        /// Metoda do debugująca. Służy do wyświetlenia informacji o danej istocie. Virtual aby móc wyświetlać inne informacje o danych istotach.
+        /// Metoda debugująca: wypisuje dane istoty w oknie Output.
+        /// Virtual, aby klasy pochodne mogły dopisać własne informacje.
         /// </summary>
         public virtual void ShowData()
         {
-            Console.WriteLine("====================================");
-            Console.WriteLine($"{Name} ma {HealthPoints} i jego statystki to:");
-            Console.WriteLine($"Siła: {Strength}");
-            Console.WriteLine($"Obrona: {Defence}");
+            Debug.WriteLine("====================================");
+            Debug.WriteLine($"{Name} ma {HealthPoints} HP i jego statystyki to:");
+            Debug.WriteLine($"Siła: {Strength}");
+            Debug.WriteLine($"Obrona: {Defence}");
         }
 
         /// <summary>
@@ -40,6 +43,11 @@
             return Math.Max(0, value + Random.Shared.Next(-range, range + 1));
         }
 
+        /// <summary>
+        /// Zadaje obrażenia celowi. Domyślnie są równe sile istoty (±20%).
+        /// </summary>
+        /// <param name="target">Istota, która otrzymuje obrażenia.</param>
+        /// <returns>Faktycznie zadane obrażenia (po odjęciu obrony celu).</returns>
         public virtual int Attack(Entity target)
         {
             int damage = Randomize(Strength);
@@ -47,14 +55,11 @@
         }
 
         /// <summary>
-        /// Metoda do otrzymania obrażeń.
-        /// Przyjmuje wartość dodatnią damage
-        /// Od wartości obrażeń odejmuje defensywe isoty, a następnie odejmuje pozostałe obrażenia od punktów życia. Jeżeli HealthPoints zejdzie do zera, wywołuje metode Die.
-        /// Przyjmuje wartość armorIgnore (domyślnie 0, wartość od 0 do 1) wskazującą ile procent defensywy jest ignorowane.
+        /// Odejmuje od obrażeń obronę istoty, a resztę od punktów życia (HP nie spadnie poniżej zera).
         /// </summary>
-        /// <param name="damage"></param>
-        /// <param name="armorIgnore"></param>
-        /// <returns></returns>
+        /// <param name="damage">Obrażenia przed uwzględnieniem obrony.</param>
+        /// <param name="armorIgnore">Jaka część obrony jest ignorowana (0–1, domyślnie 0).</param>
+        /// <returns>Faktycznie otrzymane obrażenia; 0 oznacza, że obrona pochłonęła cały cios.</returns>
         public virtual int ReceiveDamage(int damage, float armorIgnore = 0)
         {
             damage -= (int)(Defence * (1.0 - armorIgnore));

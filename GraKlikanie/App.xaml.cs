@@ -7,6 +7,7 @@ namespace GraKlikanie
         public App()
         {
             InitializeComponent();
+            UserAppTheme = AppTheme.Dark;   // gra ma ciemny motyw niezależnie od ustawień telefonu
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

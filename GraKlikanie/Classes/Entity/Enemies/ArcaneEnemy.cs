@@ -2,7 +2,7 @@
 {
     public class ArcaneEnemy : Enemy
     {
-        int _magic { get; set; }
+        private readonly int _magic;
 
         public ArcaneEnemy(string name, int healthPoints, int strength, int defence, float dodgeChance, int goldPayout, float attackInterval, string enemySprite, string enemyIcon, int magic) : base(name, healthPoints, strength, defence, dodgeChance, goldPayout, attackInterval, enemySprite, enemyIcon)
         {
@@ -10,11 +10,10 @@
         }
 
         /// <summary>
-        /// Modyfikacja podstawowej metody Entity.Attack().
-        /// Damage zamiast Strength przyjmuje _magic.
-        /// Ignorowane jest 100% defensywy przeciwnika.
+        /// Modyfikacja Entity.Attack(): obrażenia pochodzą z magii zamiast z siły
+        /// i ignorują 100% obrony celu.
         /// </summary>
-        /// <param name="target">Instacja klasy Entity</param>
+        /// <param name="target">Istota, która otrzymuje obrażenia.</param>
         public override int Attack(Entity target)
         {
             int damage = Randomize(_magic);

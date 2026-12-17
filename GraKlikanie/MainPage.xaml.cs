@@ -1,19 +1,18 @@
 ﻿using System.Collections.ObjectModel;
-using System.Diagnostics;
 
 namespace GraKlikanie
 {
     public partial class MainPage : ContentPage
     {
-        Player player;
-        GameManager gameManager;
-        Enemy currentEnemy;
+        Player player = null!;
+        GameManager gameManager = null!;
+        Enemy currentEnemy = null!;
 
         public ObservableCollection<Log> Logs { get; set; } = new ObservableCollection<Log>();
 
         private IDispatcherTimer _timer;
-        private int _equipedWeaponIndex;
-        private static readonly Color SelectedTileColor = Color.FromRgba(238, 238, 238, 100);
+        private static readonly Color SelectedTileColor = Color.FromArgb("#553C9A");
+        private static readonly Color NormalTileColor = Color.FromArgb("#2A2D40");
 
         public MainPage()
         {
@@ -29,7 +28,6 @@ namespace GraKlikanie
         {
             Logs.Clear();
             player = new Player();
-            _equipedWeaponIndex = 0;
             gameManager = new GameManager(player);
             img_playerSprite.Source = player.CurrentSprite;
             currentEnemy = gameManager.EnemyQueue[0];
@@ -72,21 +70,21 @@ namespace GraKlikanie
         private void OpenInventory(object sender, EventArgs e)
         {
             scrlVw_inventory.IsVisible = true;
-            scrlVw_logs.IsVisible = false;
+            grd_logs.IsVisible = false;
             scrlVw_stats.IsVisible = false;
         }
 
         private void OpenLogs(object sender, EventArgs e)
         {
             scrlVw_inventory.IsVisible = false;
-            scrlVw_logs.IsVisible = true;
+            grd_logs.IsVisible = true;
             scrlVw_stats.IsVisible = false;
         }
 
         private void OpenStatistics(object sender, EventArgs e)
         {
             scrlVw_inventory.IsVisible = false;
-            scrlVw_logs.IsVisible = false;
+            grd_logs.IsVisible = false;
             scrlVw_stats.IsVisible = true;
         }
 
@@ -180,7 +178,7 @@ namespace GraKlikanie
             Label[] levelLabels = { lbl_swordLvl, lbl_bowLvl, lbl_staffLvl };
             Label[] statLabels = { lbl_swordStat, lbl_bowStat, lbl_staffStat };
             Button[] upgradeButtons = { btn_swordUpgrade, btn_bowUpgrade, btn_staffUpgrade };
-            VisualElement[] tiles = { flxLt_sword, flxLt_bow, flxLt_staff };
+            VisualElement[] tiles = { grd_sword, grd_bow, grd_staff };
 
             for (int i = 0; i < player.Weapons.Count; i++)
             {
@@ -194,20 +192,20 @@ namespace GraKlikanie
                 upgradeButtons[i].Text = $"Upgrade {weapon.UpgradeCost} G";
                 upgradeButtons[i].IsEnabled = player.Gold >= weapon.UpgradeCost;
 
-                tiles[i].BackgroundColor = weapon == player.EquipedWeapon
+                tiles[i].BackgroundColor = weapon == player.EquippedWeapon
                     ? SelectedTileColor
-                    : Colors.Transparent;
+                    : NormalTileColor;
             }
         }
 
         private void UpdateQueueIcons()
         {
-            fxLt_enemyQue.Children.Clear();
+            stk_enemyQueue.Children.Clear();
 
             int i = 0;
             foreach(var enemy in gameManager.EnemyQueue)
             {
-                fxLt_enemyQue.Children.Add(new Image
+                stk_enemyQueue.Children.Add(new Image
                 {
                     Source = enemy.EnemyIcon,
                     WidthRequest = 28,
@@ -233,7 +231,6 @@ namespace GraKlikanie
             if (sender is not Element element || !int.TryParse(element.ClassId, out int index)) return;
             
             player.EquipWeapon(player.Weapons[index]);
-            _equipedWeaponIndex = index;
             UpdateUI();
         }
 

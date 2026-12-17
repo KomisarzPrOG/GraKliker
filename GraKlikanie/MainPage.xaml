@@ -3,81 +3,69 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GraKlikanie.MainPage" Shell.NavBarIsVisible="False">
 
-    <Grid BackgroundColor="AliceBlue" Padding="5">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="4*"/>
-            <RowDefinition Height="4*"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+    <!-- Układ: nagłówek / pole walki / menu / przyciski. -->
+    <Grid BackgroundColor="{StaticResource Panel}" Padding="8" RowSpacing="8"
+          RowDefinitions="Auto,4*,4*,Auto">
 
-        <Grid x:Name="grd_topRow" Grid.Row="0" Grid.Column="0"
-              BackgroundColor="Bisque" Padding="10"
+        <!--Nagłówek: złoto, kolejka wrogów, fala-->
+        <Grid x:Name="grd_topRow" Grid.Row="0"
+              BackgroundColor="{StaticResource PanelLight}" Padding="12,8"
               ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
 
-            <Label x:Name="lbl_goldCount" Grid.Column="0" Text="0 G" FontSize="24"
-                    TextColor="Gold" BackgroundColor="Azure" VerticalTextAlignment="Center"/>
+            <Label x:Name="lbl_goldCount" Grid.Column="0" Text="0 G" FontSize="22"
+                   FontAttributes="Bold" TextColor="{StaticResource Gold}" VerticalOptions="Center"/>
 
-            <HorizontalStackLayout x:Name="fxLt_enemyQue" Grid.Column="1"
-                           HorizontalOptions="Center" VerticalOptions="Center"
-                           Spacing="2" BackgroundColor="IndianRed"/>
+            <HorizontalStackLayout x:Name="stk_enemyQueue" Grid.Column="1"
+                                   HorizontalOptions="Center" VerticalOptions="Center" Spacing="2"/>
 
             <Label x:Name="lbl_waveCount" Grid.Column="2" Text="Wave 1"
-                        VerticalTextAlignment="Center"/>
+                   FontAttributes="Bold" VerticalOptions="Center"/>
         </Grid>
 
-        <VerticalStackLayout x:Name="fxLt_playArea" Grid.Row="1" Grid.Column="0" 
-            BackgroundColor="DimGray" WidthRequest="380">
+        <!--Pole walki-->
+        <Grid x:Name="grd_playArea" Grid.Row="1" BackgroundColor="{StaticResource Arena}"
+              ColumnDefinitions="*,*" Padding="8">
 
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                
-                
-                <!--Player Character-->
-                <FlexLayout x:Name="fxLt_playerBox" Direction="Column" HeightRequest="300" Grid.Row="0" Grid.Column="0"
-                            JustifyContent="Center" AlignContent="Center" BackgroundColor="Transparent">
-                    <ProgressBar x:Name="prgBr_playerHP" WidthRequest="120" Progress="1" ProgressColor="LimeGreen" Margin="20,0,0,0"/>
-                    <Image x:Name="img_playerSprite" Source="playersprite.png" HeightRequest="180"/>
-                </FlexLayout>
-
-                <!--Enemy Character-->
-                <FlexLayout x:Name="fxLt_enemyBox" Direction="Column" HeightRequest="300" Grid.Row="0" Grid.Column="1"
-                            JustifyContent="Center" AlignContent="Center" BackgroundColor="Transparent">
-                    <FlexLayout.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnEnemyTapped"/>
-                    </FlexLayout.GestureRecognizers>
-                    <ProgressBar x:Name="prgBr_enemyHP" WidthRequest="120" Progress="1"  ProgressColor="Red" Margin="20,0,0,0"/>
-                    <Image x:Name="img_enemySprite" Source="goblinsprite.png" HeightRequest="180"/>
-                    <ProgressBar x:Name="prgBr_attackCooldown" WidthRequest="60" Progress="1" ProgressColor="Tan" Margin="40,0,0,0"/>
-                </FlexLayout>
+            <!--Gracz-->
+            <Grid x:Name="grd_playerBox" Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="8">
+                <ProgressBar x:Name="prgBr_playerHP" Grid.Row="0" Progress="1"
+                             ProgressColor="{StaticResource Success}"
+                             WidthRequest="120" HorizontalOptions="Center"/>
+                <Image x:Name="img_playerSprite" Grid.Row="1" Aspect="AspectFit"/>
             </Grid>
 
-        </VerticalStackLayout>
+            <!--Przeciwnik (kliknięcie = atak gracza)-->
+            <Grid x:Name="grd_enemyBox" Grid.Column="1" RowDefinitions="Auto,*,Auto" RowSpacing="8"
+                  BackgroundColor="Transparent">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnEnemyTapped"/>
+                </Grid.GestureRecognizers>
 
-        <FlexLayout x:Name="fxLt_menu" Grid.Row="2" Grid.Column="0" 
-            BackgroundColor="OrangeRed" Padding="0" WidthRequest="380" 
-            Direction="Row">
-            <!--Inventory menu-->
-            <ScrollView x:Name="scrlVw_inventory" BackgroundColor="ForestGreen"
-            IsVisible="Visible" Margin="5" Padding="5">
+                <ProgressBar x:Name="prgBr_enemyHP" Grid.Row="0" Progress="1"
+                             ProgressColor="{StaticResource Danger}"
+                             WidthRequest="120" HorizontalOptions="Center"/>
+                <Image x:Name="img_enemySprite" Grid.Row="1" Aspect="AspectFit"/>
+                <ProgressBar x:Name="prgBr_attackCooldown" Grid.Row="2" Progress="1"
+                             ProgressColor="{StaticResource Gold}"
+                             WidthRequest="60" HorizontalOptions="Center"/>
+            </Grid>
+        </Grid>
+
+        <!--Menu: trzy zakładki w jednej komórce, widoczna jest tylko jedna-->
+        <Grid x:Name="grd_menu" Grid.Row="2" BackgroundColor="{StaticResource Panel}">
+
+            <!--Inventory-->
+            <ScrollView x:Name="scrlVw_inventory" IsVisible="True">
                 <VerticalStackLayout Spacing="6">
 
                     <!--Miecz-->
-                    <Grid x:Name="flxLt_sword" ColumnDefinitions="100,*" BackgroundColor="#EEE" Padding="4" ClassId="0">
+                    <Grid x:Name="grd_sword" ColumnDefinitions="90,*" ColumnSpacing="8" Padding="6"
+                          BackgroundColor="{StaticResource PanelLight}" ClassId="0">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="EquipWeapon"/>
                         </Grid.GestureRecognizers>
                         <Image Grid.Column="0" Source="swordiconsprite.png"
-                                WidthRequest="90" HeightRequest="90" Aspect="AspectFit"/>
+                               WidthRequest="90" HeightRequest="90" Aspect="AspectFit"/>
 
                         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                             <HorizontalStackLayout Spacing="12">
@@ -85,17 +73,18 @@
                                 <Label x:Name="lbl_swordStat" Text="DMG: 1"/>
                             </HorizontalStackLayout>
                             <Button x:Name="btn_swordUpgrade" Text="Upgrade" ClassId="0"
-                        Clicked="UpgradeWeapon"/>
+                                    Clicked="UpgradeWeapon"/>
                         </VerticalStackLayout>
                     </Grid>
 
                     <!--Łuk-->
-                    <Grid x:Name="flxLt_bow" ColumnDefinitions="100,*" BackgroundColor="Transparent" Padding="4" ClassId="1">
+                    <Grid x:Name="grd_bow" ColumnDefinitions="90,*" ColumnSpacing="8" Padding="6"
+                          BackgroundColor="{StaticResource PanelLight}" ClassId="1">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="EquipWeapon"/>
                         </Grid.GestureRecognizers>
                         <Image Grid.Column="0" Source="bowiconsprite.png"
-                                WidthRequest="90" HeightRequest="90" Aspect="AspectFit"/>
+                               WidthRequest="90" HeightRequest="90" Aspect="AspectFit"/>
 
                         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                             <HorizontalStackLayout Spacing="12">
@@ -103,17 +92,18 @@
                                 <Label x:Name="lbl_bowStat" Text="DMG: 1"/>
                             </HorizontalStackLayout>
                             <Button x:Name="btn_bowUpgrade" Text="Upgrade" ClassId="1"
-                        Clicked="UpgradeWeapon"/>
+                                    Clicked="UpgradeWeapon"/>
                         </VerticalStackLayout>
                     </Grid>
 
                     <!--Kostur-->
-                    <Grid x:Name="flxLt_staff" ColumnDefinitions="100,*" BackgroundColor="Transparent" Padding="4" ClassId="2">
+                    <Grid x:Name="grd_staff" ColumnDefinitions="90,*" ColumnSpacing="8" Padding="6"
+                          BackgroundColor="{StaticResource PanelLight}" ClassId="2">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="EquipWeapon"/>
                         </Grid.GestureRecognizers>
-                        <Image Grid.Column="0" Source="stafficonsprite.png" 
-                                WidthRequest="90" HeightRequest="90" Aspect="AspectFit"/>
+                        <Image Grid.Column="0" Source="stafficonsprite.png"
+                               WidthRequest="90" HeightRequest="90" Aspect="AspectFit"/>
 
                         <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                             <HorizontalStackLayout Spacing="12">
@@ -121,85 +111,83 @@
                                 <Label x:Name="lbl_staffStat" Text="DMG: 1"/>
                             </HorizontalStackLayout>
                             <Button x:Name="btn_staffUpgrade" Text="Upgrade" ClassId="2"
-                        Clicked="UpgradeWeapon"/>
+                                    Clicked="UpgradeWeapon"/>
                         </VerticalStackLayout>
                     </Grid>
 
                 </VerticalStackLayout>
             </ScrollView>
 
-            <!--Log menu-->
-            <ScrollView x:Name="scrlVw_logs" BackgroundColor="MediumVioletRed"
-                        IsVisible="Collapse" Margin="5" Padding="5">
-                <CollectionView ItemsSource="{Binding Logs}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <HorizontalStackLayout Padding="10" Spacing="8">
-                                <Image Source="{Binding Icon}" WidthRequest="28" HeightRequest="28"/>
-                                <Label Text="{Binding Message}" VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </ScrollView>
+            <!--Logs-->
+            <Grid x:Name="grd_logs" IsVisible="False" Padding="4">
+                <ScrollView>
+                    <CollectionView ItemsSource="{Binding Logs}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="8">
+                                    <Image Grid.Column="0" Source="{Binding Icon}"
+                                           WidthRequest="28" HeightRequest="28" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding Message}"
+                                           VerticalOptions="Center" LineBreakMode="WordWrap"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </ScrollView>
+            </Grid>
 
-            <!--Stats menu-->
-            <ScrollView x:Name="scrlVw_stats" BackgroundColor="DarkCyan"
-            IsVisible="Collapse" Margin="5" Padding="5">
+            <!--Statistics-->
+            <ScrollView x:Name="scrlVw_stats" IsVisible="False" Padding="4">
                 <VerticalStackLayout Spacing="8">
 
-                    <Label Text="Statystyki" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Statystyki" FontSize="20" FontAttributes="Bold"/>
 
                     <!--Zdrowie-->
-                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="#33FFFFFF" Padding="8">
+                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
                         <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label x:Name="lbl_statsHP" Text="HP: 15 / 15" FontSize="18"
-                       FontAttributes="Bold" TextColor="White"/>
-                            <Label x:Name="lbl_statsHPLvl" Text="LV: 1" TextColor="#DDFFFFFF"/>
+                            <Label x:Name="lbl_statsHP" Text="HP: 15 / 15" FontSize="18" FontAttributes="Bold"/>
+                            <Label x:Name="lbl_statsHPLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
                         </VerticalStackLayout>
                         <Button x:Name="btn_upgradeHealth" Grid.Column="1" Text="Upgrade"
-                    Clicked="UpgradeHealth" VerticalOptions="Center"/>
+                                Clicked="UpgradeHealth" VerticalOptions="Center"/>
                     </Grid>
 
                     <!--Siła-->
-                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="#33FFFFFF" Padding="8">
+                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
                         <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label x:Name="lbl_statsAT" Text="ATK: 1" FontSize="18"
-                       FontAttributes="Bold" TextColor="White"/>
-                            <Label x:Name="lbl_statsATLvl" Text="LV: 1" TextColor="#DDFFFFFF"/>
+                            <Label x:Name="lbl_statsAT" Text="ATK: 1" FontSize="18" FontAttributes="Bold"/>
+                            <Label x:Name="lbl_statsATLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
                         </VerticalStackLayout>
                         <Button x:Name="btn_upgradeStrength" Grid.Column="1" Text="Upgrade"
-                    Clicked="UpgradeStrength" VerticalOptions="Center"/>
+                                Clicked="UpgradeStrength" VerticalOptions="Center"/>
                     </Grid>
 
                     <!--Obrona-->
-                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="#33FFFFFF" Padding="8">
+                    <Grid ColumnDefinitions="*,Auto" BackgroundColor="{StaticResource PanelLight}" Padding="8">
                         <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                            <Label x:Name="lbl_statsDF" Text="DEF: 1" FontSize="18"
-                       FontAttributes="Bold" TextColor="White"/>
-                            <Label x:Name="lbl_statsDFLvl" Text="LV: 1" TextColor="#DDFFFFFF"/>
+                            <Label x:Name="lbl_statsDF" Text="DEF: 1" FontSize="18" FontAttributes="Bold"/>
+                            <Label x:Name="lbl_statsDFLvl" Text="LV: 1" TextColor="{StaticResource Gray300}"/>
                         </VerticalStackLayout>
                         <Button x:Name="btn_upgradeDefence" Grid.Column="1" Text="Upgrade"
-                    Clicked="UpgradeDefence" VerticalOptions="Center"/>
+                                Clicked="UpgradeDefence" VerticalOptions="Center"/>
                     </Grid>
 
                 </VerticalStackLayout>
             </ScrollView>
-        </FlexLayout>
+        </Grid>
 
-        <FlexLayout x:Name="fxLt_uiButtons" Grid.Row="3" Grid.Column="0" 
-            BackgroundColor="PaleGreen" Padding="0" WidthRequest="380" 
-            Direction="Row" JustifyContent="SpaceEvenly">
-            <Button Text="Inventory" WidthRequest="100" Clicked="OpenInventory"/>
-            <Button Text="Logs" WidthRequest="100" Clicked="OpenLogs"/>
-            <Button Text="Statistics" WidthRequest="100" Clicked="OpenStatistics"/>
-        </FlexLayout>
+        <!--Przyciski zakładek-->
+        <Grid x:Name="grd_uiButtons" Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Grid.Column="0" Text="Inventory" Clicked="OpenInventory"/>
+            <Button Grid.Column="1" Text="Logs" Clicked="OpenLogs"/>
+            <Button Grid.Column="2" Text="Statistics" Clicked="OpenStatistics"/>
+        </Grid>
 
-        <Grid x:Name="grd_gameOver" Grid.RowSpan="4" IsVisible="Collapse"
-              BackgroundColor="#CC000000">
-            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                <Label Text="KONIEC GRY" FontAttributes="Bold" FontSize="36" TextColor="White" HorizontalTextAlignment="Center"/>
-                <Label x:Name="lbl_gameInfo" TextColor="White" FontSize="18" HorizontalTextAlignment="Center"/>
+        <!--Ekran końca gry-->
+        <Grid x:Name="grd_gameOver" Grid.RowSpan="4" IsVisible="False" BackgroundColor="#CC000000">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                <Label Text="KONIEC GRY" FontAttributes="Bold" FontSize="36" HorizontalTextAlignment="Center"/>
+                <Label x:Name="lbl_gameInfo" FontSize="18" HorizontalTextAlignment="Center"/>
                 <Button Text="Nowa gra" Clicked="RestartGame"/>
             </VerticalStackLayout>
         </Grid>

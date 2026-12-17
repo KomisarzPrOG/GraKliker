@@ -1,8 +1,10 @@
-﻿namespace GraKlikanie
+﻿using System.Diagnostics;
+
+namespace GraKlikanie
 {
     public abstract class Weapon
     {
-        private const int _baseCost = 50;
+        private const int BaseCost = 50;
 
         public string Name { get; private set; }
         public int Attack { get; private set; }
@@ -21,16 +23,16 @@
             WeaponSprite = weaponSprite;
 
             Level = 1;
-            UpgradeCost = _baseCost;
+            UpgradeCost = BaseCost;
         }
 
         /// <summary>
-        /// Show debug data about weapon
+        /// Metoda debugująca: wypisuje dane broni w oknie Output.
         /// </summary>
         public virtual void ShowData()
         {
-            Console.WriteLine("====================================");
-            Console.WriteLine($"{Name} ma {Attack} ATK i ma mnożnik {Multiplier} przeciwko odpowiedniemu typu Enemy");
+            Debug.WriteLine("====================================");
+            Debug.WriteLine($"{Name} (LV {Level}) ma {Attack} ATK, przebicie {Pierce} i mnożnik {Multiplier} przeciwko odpowiedniemu typowi Enemy");
         }
 
         public abstract int GetDamageAgainstEnemy(Enemy target);
@@ -39,7 +41,7 @@
         {
             Level++;
             Attack++;
-            UpgradeCost = (int)(_baseCost * Math.Pow(1.15, Level-1));
+            UpgradeCost = (int)(BaseCost * Math.Pow(1.15, Level - 1));
         }
     }
 }

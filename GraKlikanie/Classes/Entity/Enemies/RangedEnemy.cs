@@ -2,7 +2,7 @@
 {
     public class RangedEnemy : Enemy
     {
-        float _pierce { get; set; }
+        private readonly float _pierce;
 
         public RangedEnemy(string name, int healthPoints, int strength, int defence, float dodgeChance, int goldPayout, float attackInterval, string enemySprite, string enemyIcon, float pierce) : base(name, healthPoints, strength, defence, dodgeChance, goldPayout, attackInterval, enemySprite, enemyIcon)
         {
@@ -10,10 +10,9 @@
         }
 
         /// <summary>
-        /// Modyfikacja podstawowej metody Entity.Attack().
-        /// Ignorowane jest _pierce defensywy przeciwnika.
+        /// Modyfikacja Entity.Attack(): atak ignoruje część obrony celu (ułamek 0–1 podany w konstruktorze).
         /// </summary>
-        /// <param name="target">Instacja klasy Entity</param>
+        /// <param name="target">Istota, która otrzymuje obrażenia.</param>
         public override int Attack(Entity target)
         {
             int damage = Randomize(Strength);
