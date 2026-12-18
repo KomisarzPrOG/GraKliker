@@ -1,4 +1,9 @@
-﻿namespace GraKlikanie
+﻿using Android.Content;
+using Microsoft.Maui.Controls.PlatformConfiguration;
+using System.Security.Cryptography;
+using static Android.Graphics.MeshSpecification;
+
+namespace GraKlikanie
 {
     internal class GameManager
     {
@@ -28,7 +33,7 @@
             (4, w => new RangedEnemy("Kusznik", ScaleHp(32, w), ScaleStr(5, w), ScaleDef(1, w), 0.04f, ScaleGold(18, w), 5.0f, "crosbowmansprite", "crosbowmanicon", 0.5f, false)),
             (4, w => new ArcaneEnemy("Czarnoksiężnik", ScaleHp(18, w), ScaleStr(4, w), ScaleDef(0, w), 0.06f, ScaleGold(16, w), 4.5f, "darkmagesprite", "darkmageicon", ScaleStr(4, w), false)),
             (5, w => new ArcaneEnemy("Paladyn", ScaleHp(52, w), ScaleStr(2, w), ScaleDef(2, w), 0.00f, ScaleGold(22, w), 4.0f, "paladinsprite", "paladinicon", ScaleStr(2, w), false)),
-            (10, w => new MeleeEnemy("Król Goblinów", ScaleHp(80, w-3), ScaleStr(5, w-3), ScaleDef(2, w-3), 0.00f, ScaleGold(100, w-3), 3.0f, "goblinkingsprite", "goblinkingicon", true)),
+            (10, w => new MeleeEnemy("Król Goblinów", ScaleHp(80, w), ScaleStr(5, w), ScaleDef(2, w), 0.00f, ScaleGold(150, w), 3.5f, "goblinkingsprite", "goblinkingicon", true)),
         };
 
         private Random _random = new Random();
@@ -44,18 +49,16 @@
         public void GenerateQueue()
         {
             EnemyQueue.Clear();
-            var available = _spawner.Where(s => s.MinWave <= Wave).ToList();
-            var availableNoBoss = available.Where(s => s.MinWave != 10).ToList();
 
-            if(Wave % 10 != 0)
+            if (Wave % 10 == 0)
             {
-                for (int i = 0; i < 6; i++)
-                    EnemyQueue.Add(availableNoBoss[_random.Next(availableNoBoss.Count)].Create(Wave));
+                EnemyQueue.Add(_spawner.First(s => s.MinWave == 10).Create(Wave));   // boss
+                return;
             }
-            else
-            {
-                EnemyQueue.Add(available[6].Create(Wave));
-            }
+
+            var available = _spawner.Where(s => s.MinWave <= Wave && s.MinWave != 10).ToList();
+            for (int i = 0; i < 6; i++)
+                EnemyQueue.Add(available[_random.Next(available.Count)].Create(Wave));
         }
 
         public Enemy NextEnemy()
